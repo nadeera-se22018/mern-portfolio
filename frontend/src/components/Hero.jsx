@@ -153,7 +153,7 @@ const Hero = () => {
 
                     {/* Modern CTA Buttons */}
                     <div className="hero-actions">
-                        <a href="/Kasun%20Nadeera_Software%20Engineer_CV.pdf" download className="btn btn-secondary">
+                        <a href="/Kasun%20Nadeera_Intern_SE%20_CV.pdf" download className="btn btn-secondary">
                             <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" className="btn-icon">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                                 <polyline points="7 10 12 15 17 10"></polyline>
