@@ -1,94 +1,54 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
+import CommandPalette from './components/CommandPalette';
 import Hero from './components/Hero';
-import AboutMe from './components/AboutMe';
+import BentoAboutStack from './components/BentoAboutStack';
 import Experience from './components/Experience';
-import Skills from './components/Skills';
 import Projects from './components/Projects';
-import Gallery from './components/Gallery';
 import Articles from './components/Articles';
+import Gallery from './components/Gallery';
 import ContactForm from './components/ContactForm';
 import Footer from './components/Footer';
-import heroPhoto from './assets/MyNewProfessionalPhoto - Edited.png';
-import aboutPhoto from './assets/about-photo.png';
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true);
-  const [fadeActive, setFadeActive] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    return localStorage.getItem('theme') !== 'light';
+  });
+  const [isCmdOpen, setIsCmdOpen] = useState(false);
 
   useEffect(() => {
-    let isMounted = true;
-    const imagesToPreload = [heroPhoto, aboutPhoto];
+    const themeValue = isDarkMode ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', themeValue);
+    localStorage.setItem('theme', themeValue);
+  }, [isDarkMode]);
 
-    const preloadPromises = imagesToPreload.map((src) => {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.src = src;
-        img.onload = () => resolve(src);
-        img.onerror = () => resolve(src);
-      });
-    });
-
-    const triggerFadeOut = () => {
-      if (!isMounted) return;
-      setFadeActive(true);
-      setTimeout(() => {
-        if (isMounted) {
-          setIsLoading(false);
-        }
-      }, 500);
-    };
-
-    const timeoutId = setTimeout(() => {
-      triggerFadeOut();
-    }, 3000);
-
-    Promise.all(preloadPromises).then(() => {
-      clearTimeout(timeoutId);
-      triggerFadeOut();
-    });
-
-    return () => {
-      isMounted = false;
-      clearTimeout(timeoutId);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (isLoading) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isLoading]);
+  const toggleTheme = () => setIsDarkMode((prev) => !prev);
 
   return (
-    <div className="portfolio-app" style={{ minHeight: '100vh' }}>
-      {isLoading && (
-        <div className={`preloader-overlay ${fadeActive ? 'fade-out' : ''}`}>
-          <div className="preloader-content">
-            <div className="spinner">
-              <div className="spinner-circle"></div>
-              <div className="spinner-circle-inner"></div>
-            </div>
-            <div className="loading-text">Loading</div>
-          </div>
-        </div>
-      )}
-      <Navbar />
-      <main style={{ paddingTop: '80px' }}>
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-platinum)]">
+      <Navbar
+        isDarkMode={isDarkMode}
+        onToggleTheme={toggleTheme}
+        onOpenCommandPalette={() => setIsCmdOpen(true)}
+      />
+
+      <CommandPalette
+        open={isCmdOpen}
+        onOpenChange={setIsCmdOpen}
+        isDarkMode={isDarkMode}
+        onToggleTheme={toggleTheme}
+      />
+
+      <main>
         <Hero />
-        <AboutMe />
+        <BentoAboutStack />
         <Experience />
-        <Skills />
         <Projects />
-        <Gallery />
         <Articles />
+        <Gallery />
         <ContactForm />
       </main>
+
       <Footer />
     </div>
   );

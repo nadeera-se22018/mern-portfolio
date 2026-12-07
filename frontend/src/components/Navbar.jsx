@@ -1,95 +1,145 @@
-import React, { useState, useEffect } from 'react';
-import './Navbar.css';
-import logoImg from '../assets/logo.png';
+import { useState } from 'react';
+import { ArrowUpRight, Command, Menu, Moon, Sun, X } from 'lucide-react';
 
-const Navbar = () => {
-    const [isOpen, setIsOpen] = useState(false);
-    const [isDarkMode, setIsDarkMode] = useState(true);
+const navLinks = [
+  { label: 'Work', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Stack', href: '#about' },
+  { label: 'Writing', href: '#articles' },
+  { label: 'Contact', href: '#contact-section' },
+];
 
-    useEffect(() => {
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme === 'light') {
-            setIsDarkMode(false);
-            document.documentElement.setAttribute('data-theme', 'light');
-        } else {
-            setIsDarkMode(true);
-            document.documentElement.setAttribute('data-theme', 'dark');
-        }
-    }, []);
+const Navbar = ({ isDarkMode, onToggleTheme, onOpenCommandPalette }) => {
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-    const toggleTheme = () => {
-        if (isDarkMode) {
-            document.documentElement.setAttribute('data-theme', 'light');
-            localStorage.setItem('theme', 'light');
-            setIsDarkMode(false);
-        } else {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            localStorage.setItem('theme', 'dark');
-            setIsDarkMode(true);
-        }
-    };
+  return (
+    <header
+      className="fixed top-0 left-0 right-0 z-40 h-16 border-b border-[var(--border-hairline)] backdrop-blur-md transition-colors duration-200"
+      style={{ backgroundColor: 'var(--bg-nav)' }}
+    >
+      <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-6">
+        {/* Left: Monogram & Name */}
+        <a
+          href="#home"
+          className="flex items-center gap-2.5 text-[var(--text-platinum)] no-underline group"
+        >
+          <span className="flex h-7 w-7 items-center justify-center rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-surface)] font-['Geist_Mono'] text-[11px] font-semibold tracking-wider text-[var(--text-titanium)] transition-colors group-hover:border-[var(--text-titanium)]">
+            KN
+          </span>
+          <span className="text-sm font-medium tracking-[-0.02em]">
+            Kasun Nadeera
+          </span>
+        </a>
 
-    const toggleMenu = () => setIsOpen(!isOpen);
-
-    const scrollToContact = (e) => {
-        e.preventDefault();
-        setIsOpen(false);
-        const contactSection = document.getElementById('contact-section');
-        if (contactSection) {
-            contactSection.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
-
-    return (
-        <nav className="navbar">
-            <div className="container nav-container">
-                <a href="#home" className="nav-logo">
-                    <img src={logoImg} alt="KN Logo" className="nav-logo-img" />
-                </a>
-
-                <div className={`nav-menu ${isOpen ? 'active' : ''}`}>
-                    <ul className="nav-links">
-                        <li><a href="#home" onClick={() => setIsOpen(false)}>Home</a></li>
-                        <li><a href="#about" onClick={() => setIsOpen(false)}>About</a></li>
-                        <li><a href="#experience" onClick={() => setIsOpen(false)}>Experience</a></li>
-                        <li><a href="#skills" onClick={() => setIsOpen(false)}>Expertise</a></li>
-                        <li><a href="#projects" onClick={() => setIsOpen(false)}>Projects</a></li>
-                        <li><a href="#articles" onClick={() => setIsOpen(false)}>Articles</a></li>
-                        <li><a href="#contact" onClick={() => setIsOpen(false)}>Contact</a></li>
-                    </ul>
-                    <div className="nav-action-mobile">
-                        <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
-                            {isDarkMode ? (
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-                            ) : (
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-                            )}
-                        </button>
-                        <button className="btn btn-primary btn-hire" onClick={scrollToContact}>Hire Me</button>
-                    </div>
-                </div>
-
-                <div className="nav-action-desktop">
-                    <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
-                        {isDarkMode ? (
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-                        ) : (
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-                        )}
-                    </button>
-                    <button className="btn btn-primary btn-hire" onClick={scrollToContact}>Hire Me</button>
-                </div>
-
-                <div className="mobile-toggle" onClick={toggleMenu}>
-                    <div className={`hamburger ${isOpen ? 'active' : ''}`}>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-                </div>
-            </div>
+        {/* Center: Minimal Navigation Links */}
+        <nav className="hidden md:flex items-center gap-7" aria-label="Primary navigation">
+          {navLinks.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-[13.5px] font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-platinum)] no-underline"
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
-    );
+
+        {/* Right: Command Palette, Theme Toggle, Liquid Platinum Resume CTA */}
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={onOpenCommandPalette}
+            className="hidden sm:inline-flex items-center gap-2 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-platinum)] cursor-pointer"
+            aria-label="Open command palette"
+          >
+            <Command size={13} strokeWidth={1.5} />
+            <span className="font-['Geist_Mono'] text-[11px]">K</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-platinum)] cursor-pointer"
+            aria-label="Toggle color theme"
+          >
+            {isDarkMode ? <Sun size={15} strokeWidth={1.5} /> : <Moon size={15} strokeWidth={1.5} />}
+          </button>
+
+          <a
+            href="/Kasun_Nadeera_Software_Engineer_CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-1 rounded-[6px] px-3 py-1.5 text-[13px] font-semibold tracking-[-0.01em] transition-opacity hover:opacity-90 no-underline"
+            style={{
+              backgroundColor: 'var(--btn-primary-bg)',
+              color: 'var(--btn-primary-fg)',
+            }}
+          >
+            <span>Resume</span>
+            <ArrowUpRight size={14} strokeWidth={1.75} />
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex md:hidden h-8 w-8 items-center justify-center rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-platinum)] cursor-pointer"
+            aria-label="Toggle mobile menu"
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X size={16} strokeWidth={1.5} /> : <Menu size={16} strokeWidth={1.5} />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Dropdown Drawer */}
+      {mobileOpen && (
+        <div
+          className="md:hidden border-b border-[var(--border-hairline)] px-6 py-4"
+          style={{ backgroundColor: 'var(--bg-surface)' }}
+        >
+          <div className="flex flex-col gap-3">
+            {navLinks.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="py-1 text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-platinum)] no-underline"
+              >
+                {item.label}
+              </a>
+            ))}
+            <div className="mt-2 flex items-center gap-2.5 pt-3 border-t border-[var(--border-hairline)]">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenCommandPalette();
+                }}
+                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2 text-xs text-[var(--text-muted)] cursor-pointer"
+              >
+                <Command size={13} strokeWidth={1.5} />
+                <span>Command Menu</span>
+              </button>
+              <a
+                href="/Kasun_Nadeera_Software_Engineer_CV.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="flex-1 inline-flex items-center justify-center gap-1 rounded-[6px] px-3 py-2 text-xs font-semibold no-underline"
+                style={{
+                  backgroundColor: 'var(--btn-primary-bg)',
+                  color: 'var(--btn-primary-fg)',
+                }}
+              >
+                <span>Resume</span>
+                <ArrowUpRight size={13} strokeWidth={1.75} />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
+  );
 };
 
 export default Navbar;

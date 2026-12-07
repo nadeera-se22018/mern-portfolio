@@ -1,50 +1,59 @@
-import React from 'react';
-import './Gallery.css';
-
 import galleryImg1 from '../assets/gallery1.jpeg';
 import galleryImg2 from '../assets/gallery2.jpeg';
 import galleryImg3 from '../assets/gallery3.jpeg';
+import Reveal from './Reveal';
 
-const galleryImages = [
+const galleryItems = [
   {
+    fig: 'FIG. 01',
     src: galleryImg1,
-    caption: 'Event Coordinator - Open Day 2025, Faculty of Science, University of Kelaniya'
+    caption: 'Event Coordinator — Open Day 2025, Faculty of Science, University of Kelaniya',
   },
   {
+    fig: 'FIG. 02',
     src: galleryImg2,
-    caption: 'Organizing Committee Member - IEEEXtreme 19.0, University of Kelaniya'
+    caption: 'Organizing Committee Member — IEEEXtreme 19.0, University of Kelaniya',
   },
   {
+    fig: 'FIG. 03',
     src: galleryImg3,
-    caption: 'Competitor - JuniorHack 7.0, Software Engineering Students\' Association, University of Kelaniya'
-  }
+    caption: "Competitor — JuniorHack 7.0, Software Engineering Students' Association, UoK",
+  },
 ];
 
 const Gallery = () => {
   return (
-    <section className="gallery-section" id="gallery">
-      <div className="container">
-        <div className="section-header align-center" style={{ textAlign: 'center' }}>
-          <h2 className="section-title">My <span className="gradient-text">Gallery</span></h2>
-          <p className="section-subtitle">Showcasing personal and event photos</p>
-        </div>
+    <section
+      id="gallery"
+      className="relative border-b border-[var(--border-hairline)] py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-6">
+        <Reveal>
+          <span className="font-mono-meta">// 05 — LEADERSHIP &amp; COMMUNITY</span>
+          <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-[var(--text-platinum)] sm:text-3xl">
+            Field Notes &amp; Academic Events
+          </h2>
+        </Reveal>
 
-        <div className="gallery-grid">
-          {galleryImages.map((img, index) => (
-            <div className="gallery-item glass-panel" key={index}>
-              <div className="gallery-image-container">
-                <img
-                  src={img.src}
-                  alt={`Gallery visual ${index + 1}`}
-                  className="gallery-image"
-                />
-              </div>
-              {img.caption && (
-                <div className="gallery-caption">
-                  <p>{img.caption}</p>
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {galleryItems.map((item, idx) => (
+            <Reveal key={item.fig} delay={idx * 0.05}>
+              <figure className="titanium-surface group rounded-[10px] h-full flex flex-col">
+                <div className="aspect-[4/3] w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+                  <img
+                    src={item.src}
+                    alt={item.caption}
+                    className="h-full w-full object-cover filter grayscale-[85%] contrast-[1.06] transition-all duration-500 group-hover:grayscale-0 group-hover:scale-[1.02]"
+                  />
                 </div>
-              )}
-            </div>
+                <figcaption className="flex flex-col gap-1.5 p-4">
+                  <span className="font-mono-meta text-[var(--text-titanium)]">{item.fig}</span>
+                  <p className="text-[13px] leading-[1.55] text-[var(--text-muted)]">
+                    {item.caption}
+                  </p>
+                </figcaption>
+              </figure>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -1,235 +1,454 @@
-import React, { useState } from 'react';
-import './Projects.css';
-import smartStockImg from '../assets/smartstock-ui.jpg';
+import { useState } from 'react';
+import { motion as Motion } from 'motion/react';
+import { ArrowUpRight, Expand } from 'lucide-react';
+import { GithubIcon } from './BrandIcons';
 import hackSphereImg from '../assets/hacksphere-ui.jpg';
+import smartStockImg from '../assets/smartstock-ui.jpg';
 import project1Img from '../assets/project_1_img_new.png';
 import project2Img from '../assets/project_2_img_new.png';
 import project3Img from '../assets/Book Fair Reservation System UI2.png';
 import project4Img from '../assets/Binkeyit app UI.png';
+import SpotlightCard from './SpotlightCard';
+import Reveal from './Reveal';
+import ProjectDrawer from './ProjectDrawer';
 
-const projectsData = [
-    {
-        id: 1,
-        title: 'SmartStock — Inventory & Sales',
-        category: 'Enterprise / Java',
-        architecture: 'Layered Architecture',
-        status: 'In Progress',
-        isLive: false,
-        period: '2026',
-        description: 'Full-stack retail management platform with multi-role RBAC, barcode catalogs, supplier POs, POS invoicing, transaction-safe stock updates, and PDF/CSV exports.',
-        techStack: ['Java', 'Spring Boot', 'Spring Security', 'React.js', 'MySQL', 'Swagger', 'Docker'],
-        githubLink: 'https://github.com/nadeera-se22018/SmartStock.git',
-        liveDemo: '#',
-        image: smartStockImg
-    },
-    {
-        id: 2,
-        title: 'HackSphere — Hackathon Platform',
-        category: 'Microservices',
-        architecture: 'Distributed Microservices',
-        status: 'Completed',
-        isLive: false,
-        period: 'Jun – Jul 2026',
-        description: 'Distributed hackathon platform with 4 backend services across Node.js, FastAPI, and .NET Core, featuring real-time SignalR leaderboards, Redis caching, and judging panels.',
-        techStack: ['Node.js', 'FastAPI', '.NET Core', 'Next.js', 'RTK Query', 'PostgreSQL', 'MongoDB', 'Redis', 'SignalR', 'Azure'],
-        githubLink: 'https://github.com/nadeera-se22018/hacksphere-platform',
-        liveDemo: '#',
-        image: hackSphereImg
-    },
-    {
-        id: 3,
-        title: 'LankaGrocery — Online Grocery',
-        category: 'Full-Stack',
-        architecture: 'MERN + OAuth 2.0',
-        status: 'Live',
-        isLive: true,
-        period: 'Apr – Jun 2026',
-        description: 'Full-stack MERN e-commerce grocery platform for Sri Lanka featuring mobile-first UI, product filtering, dynamic cart/checkout flows, Google OAuth 2.0, and Cloudinary.',
-        techStack: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'Tailwind CSS', 'Zustand', 'Cloudinary', 'Google OAuth', 'Vercel'],
-        githubLink: 'https://github.com/nadeera-se22018/LankaGrocery.git',
-        liveDemo: 'https://lankagrocery.vercel.app/',
-        image: project1Img
-    },
-    {
-        id: 4,
-        title: 'LkTranslaterAI — AI Translator',
-        category: 'AI / GenAI',
-        architecture: 'Dual-LLM Inference',
-        status: 'Live',
-        isLive: true,
-        period: 'Apr – May 2026',
-        description: 'Low-latency AI translation web app integrating Google Gemini and Groq inference engines with a glassmorphism UI, Redux state management, and persistent history.',
-        techStack: ['React', 'Redux', 'Tailwind CSS', 'Vite', 'Node.js', 'Google Gemini API', 'Groq API', 'REST APIs'],
-        githubLink: 'https://github.com/nadeera-se22018/ai-translator-mern.git',
-        liveDemo: 'https://lk-translater-ai.vercel.app/',
-        image: project2Img
-    },
-    {
-        id: 5,
-        title: 'Book Fair Reservation System',
-        category: 'Enterprise / Java',
-        architecture: 'RESTful Backend',
-        status: 'Completed',
-        isLive: false,
-        period: '2025',
-        description: 'Robust backend-focused reservation system featuring core stall booking logic, validation workflows, and automated QR code generation.',
-        techStack: ['Java', 'Spring Boot', 'REST APIs'],
-        githubLink: 'https://github.com/nadeera-se22018/sa-project.git',
-        liveDemo: '#',
-        image: project3Img
-    },
-    {
-        id: 6,
-        title: 'BinkeyitApp — E-Commerce',
-        category: 'Full-Stack',
-        architecture: 'MERN Stack',
-        status: 'Completed',
-        isLive: false,
-        period: '2025',
-        description: 'Comprehensive full-stack e-commerce platform delivering seamless product browsing, cart management, and end-to-end shopping experiences.',
-        techStack: ['MongoDB', 'Express.js', 'React', 'Node.js'],
-        githubLink: 'https://github.com/nadeera-se22018/BinkeyitApp.git',
-        liveDemo: '#',
-        image: project4Img
-    }
+const flagshipProjects = [
+  {
+    id: 'hacksphere',
+    index: '01',
+    tier: 1,
+    year: '2026',
+    title: 'HackSphere — Hackathon Management Platform',
+    category: 'Microservices',
+    tag: 'DISTRIBUTED MICROSERVICES · JUN – JUL 2026',
+    domainLabel: 'hacksphere.azurewebsites.net',
+    status: 'Completed',
+    isLive: false,
+    summary:
+      'Distributed event and hackathon platform powered by four independent backend services across Node.js, FastAPI, and .NET Core, featuring real-time SignalR leaderboards and Redis caching.',
+    problemStatement:
+      'Hackathons require concurrent team formation, project submissions, multi-criteria judging, and low-latency leaderboard updates under heavy load without tight service coupling.',
+    highlights: [
+      'Architected four independent microservices across Node.js/Express, Python FastAPI, and .NET Core.',
+      'Implemented real-time live leaderboards using SignalR and Redis caching alongside team formation and judging panels.',
+      'Built a responsive frontend with Next.js and Redux Toolkit (RTK Query) deployed across Vercel and Azure App Service.',
+    ],
+    techStack: ['Node.js', 'FastAPI', '.NET Core', 'Next.js', 'RTK Query', 'PostgreSQL', 'MongoDB', 'Redis', 'SignalR', 'Azure'],
+    githubLink: 'https://github.com/nadeera-se22018/hacksphere-platform',
+    liveDemo: null,
+    image: hackSphereImg,
+  },
+  {
+    id: 'smartstock',
+    index: '02',
+    tier: 1,
+    year: '2026',
+    title: 'SmartStock — Inventory & Sales System',
+    category: 'Enterprise',
+    tag: 'LAYERED ARCHITECTURE · IN PROGRESS',
+    domainLabel: 'smartstock.local/dashboard',
+    status: 'In Progress',
+    isLive: false,
+    summary:
+      'Layered full-stack retail management platform replacing manual stock and sales tracking with multi-role RBAC, POS invoicing, transaction-safe inventory updates, and PDF/CSV analytics exports.',
+    problemStatement:
+      'Small retail operations face overselling, unverified stock adjustments, and manual billing errors when tracking supplier purchase orders and point-of-sale transactions in spreadsheets.',
+    highlights: [
+      'Architected strict Presentation, REST API, Business Logic, and Data Access layers using Spring Boot and React.js.',
+      'Designed multi-role RBAC (Admin, Manager, Sales, Inventory), barcode catalogs, supplier POs, and POS invoicing with tax/discount logic.',
+      'Engineered transaction-safe stock deductions, automated low-stock/expiry alerts, audit logs, and OpenAPI/Swagger documentation.',
+    ],
+    techStack: ['Java', 'Spring Boot', 'Spring Security (JWT)', 'React.js', 'MySQL', 'REST APIs', 'Swagger', 'Docker'],
+    githubLink: 'https://github.com/nadeera-se22018/SmartStock.git',
+    liveDemo: null,
+    image: smartStockImg,
+  },
+  {
+    id: 'lankagrocery',
+    index: '03',
+    tier: 1,
+    year: '2026',
+    title: 'LankaGrocery — Online Grocery Platform',
+    category: 'Full-Stack',
+    tag: 'MERN + OAUTH 2.0 · LIVE DEPLOYMENT',
+    domainLabel: 'lankagrocery.vercel.app',
+    status: 'Live',
+    isLive: true,
+    summary:
+      'Full-stack MERN e-commerce grocery platform tailored for the Sri Lankan market with mobile-first responsive UI, Google OAuth 2.0 authentication, Zustand state management, and Cloudinary media optimization.',
+    problemStatement:
+      'Built to deliver a fast, mobile-first online grocery shopping experience with frictionless authentication, clean cart state synchronization, and optimized product imagery.',
+    highlights: [
+      'Engineered full-stack MERN architecture with product filtering, dynamic cart/checkout flows, and responsive layouts.',
+      'Integrated Google OAuth 2.0 authentication and lightweight Zustand global state management.',
+      'Implemented Cloudinary API media delivery and deployed production builds on Vercel.',
+    ],
+    techStack: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'Tailwind CSS', 'Zustand', 'Cloudinary', 'Google OAuth', 'Vercel'],
+    githubLink: 'https://github.com/nadeera-se22018/LankaGrocery.git',
+    liveDemo: 'https://lankagrocery.vercel.app/',
+    image: project1Img,
+  },
 ];
 
-const filterCategories = ['All', 'Enterprise / Java', 'Microservices', 'Full-Stack', 'AI / GenAI'];
+const archiveProjects = [
+  {
+    id: 'lktranslator',
+    index: '04',
+    tier: 2,
+    year: '2026',
+    title: 'LkTranslaterAI — AI Language Translator',
+    category: 'AI',
+    tag: 'DUAL-LLM INFERENCE · APR – MAY 2026',
+    domainLabel: 'lk-translater-ai.vercel.app',
+    status: 'Live',
+    isLive: true,
+    architectureLabel: 'Dual-LLM · Gemini + Groq',
+    summary:
+      'Low-latency AI translation web application integrating Google Gemini and Groq inference engines with centralized Redux state and persistent history.',
+    problemStatement:
+      'Standard translation tools often lack fast multi-model fallback and persistent session history for iterative cross-lingual workflows.',
+    highlights: [
+      'Integrated Google Gemini and Groq inference engines behind a clean Node.js REST API for real-time translation.',
+      'Built a glassmorphic React + Vite UI with centralized Redux state management and persistent translation history.',
+    ],
+    techStack: ['React', 'Redux', 'Tailwind CSS', 'Vite', 'Node.js', 'Google Gemini API', 'Groq API', 'REST APIs'],
+    githubLink: 'https://github.com/nadeera-se22018/ai-translator-mern.git',
+    liveDemo: 'https://lk-translater-ai.vercel.app/',
+    image: project2Img,
+  },
+  {
+    id: 'bookfair',
+    index: '05',
+    tier: 2,
+    year: '2025',
+    title: 'Book Fair Reservation System',
+    category: 'Enterprise',
+    tag: 'SPRING BOOT REST BACKEND · 2025',
+    domainLabel: 'github.com/nadeera-se22018/sa-project',
+    status: 'Completed',
+    isLive: false,
+    architectureLabel: 'Spring Boot · QR Engine',
+    summary:
+      'Backend-focused stall reservation system featuring concurrency-safe booking logic, RESTful endpoints, and automated QR pass generation.',
+    problemStatement:
+      'Large book fair exhibitions require deterministic stall allocation and verifiable entry passes for exhibitors.',
+    highlights: [
+      'Designed RESTful reservation endpoints in Java / Spring Boot with domain validation.',
+      'Implemented automated QR code generation for confirmed stall bookings.',
+    ],
+    techStack: ['Java', 'Spring Boot', 'REST APIs'],
+    githubLink: 'https://github.com/nadeera-se22018/sa-project.git',
+    liveDemo: null,
+    image: project3Img,
+  },
+  {
+    id: 'binkeyit',
+    index: '06',
+    tier: 2,
+    year: '2025',
+    title: 'BinkeyitApp — E-Commerce Platform',
+    category: 'Full-Stack',
+    tag: 'MERN E-COMMERCE · 2025',
+    domainLabel: 'github.com/nadeera-se22018/BinkeyitApp',
+    status: 'Completed',
+    isLive: false,
+    architectureLabel: 'MERN Stack · Commerce',
+    summary:
+      'Full-stack e-commerce application delivering catalog browsing, cart state management, and order workflows.',
+    problemStatement:
+      'Built as an end-to-end MERN commerce storefront to validate full-stack CRUD workflows and responsive catalog navigation.',
+    highlights: [
+      'Built RESTful backend endpoints with Node.js, Express.js, and MongoDB.',
+      'Created responsive React storefront views for product discovery and cart management.',
+    ],
+    techStack: ['MongoDB', 'Express.js', 'React', 'Node.js'],
+    githubLink: 'https://github.com/nadeera-se22018/BinkeyitApp.git',
+    liveDemo: null,
+    image: project4Img,
+  },
+];
+
+const filterTabs = ['All', 'Microservices', 'Enterprise', 'Full-Stack', 'AI'];
 
 const Projects = () => {
-    const [activeFilter, setActiveFilter] = useState('All');
-    const [previewProject, setPreviewProject] = useState(null);
+  const [activeFilter, setActiveFilter] = useState('All');
+  const [selectedProject, setSelectedProject] = useState(null);
 
-    const filteredProjects = activeFilter === 'All'
-        ? projectsData
-        : projectsData.filter(project => project.category === activeFilter);
+  const visibleFlagship =
+    activeFilter === 'All'
+      ? flagshipProjects
+      : flagshipProjects.filter((p) => p.category === activeFilter);
 
-    return (
-        <section className="projects" id="projects">
-            <div className="container">
-                <div className="section-header align-center" style={{ textAlign: 'center' }}>
-                    <h2 className="section-title">Featured <span className="gradient-text">Projects</span></h2>
-                    <p className="section-subtitle">Enterprise systems, distributed microservices, and full-stack applications</p>
-                </div>
+  const visibleArchive =
+    activeFilter === 'All'
+      ? archiveProjects
+      : archiveProjects.filter((p) => p.category === activeFilter);
 
-                {/* Filter Pills */}
-                <div className="project-filters" role="tablist" aria-label="Filter projects by category">
-                    {filterCategories.map(category => (
-                        <button
-                            key={category}
-                            type="button"
-                            role="tab"
-                            aria-selected={activeFilter === category}
-                            className={`filter-pill ${activeFilter === category ? 'active' : ''}`}
-                            onClick={() => setActiveFilter(category)}
-                        >
-                            {category}
-                        </button>
-                    ))}
-                </div>
-
-                <div className="projects-grid">
-                    {filteredProjects.map((project, index) => (
-                        <div className="project-card" key={project.id}>
-                            <div
-                                className="project-image-container"
-                                onClick={() => setPreviewProject(project)}
-                                role="button"
-                                tabIndex={0}
-                                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setPreviewProject(project); }}
-                                aria-label={`Preview ${project.title} UI`}
-                            >
-                                <span className="project-index">0{index + 1}</span>
-                                <span className={`project-status-badge ${project.status === 'In Progress' ? 'status-progress' : project.isLive ? 'status-live' : 'status-done'}`}>
-                                    {(project.status === 'In Progress' || project.isLive) && <span className="status-dot"></span>}
-                                    {project.status}
-                                </span>
-                                <img
-                                    src={project.image}
-                                    alt={project.title}
-                                    className="project-image"
-                                />
-                                <div className="project-image-overlay">
-                                    <span className="preview-chip">
-                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                            <polyline points="15 3 21 3 21 9"></polyline>
-                                            <polyline points="9 21 3 21 3 15"></polyline>
-                                            <line x1="21" y1="3" x2="14" y2="10"></line>
-                                            <line x1="3" y1="21" x2="10" y2="14"></line>
-                                        </svg>
-                                        Inspect UI
-                                    </span>
-                                </div>
-                            </div>
-
-                            <div className="project-content">
-                                <div className="project-meta-row">
-                                    <span className="project-arch-tag">{project.architecture}</span>
-                                    <span className="project-period">{project.period}</span>
-                                </div>
-                                <h3 className="project-title">{project.title}</h3>
-                                <p className="project-description">{project.description}</p>
-
-                                <div className="project-tech-stack">
-                                    {project.techStack.map((tech, i) => (
-                                        <span className="tech-badge" key={i}>{tech}</span>
-                                    ))}
-                                </div>
-
-                                <div className="project-actions">
-                                    <a href={project.githubLink} className="p-btn p-btn-primary" target="_blank" rel="noopener noreferrer">
-                                        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" /></svg>
-                                        GitHub
-                                    </a>
-                                    {project.liveDemo && project.liveDemo !== '#' && (
-                                        <a href={project.liveDemo} className="p-btn p-btn-secondary" target="_blank" rel="noopener noreferrer">
-                                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                                <polyline points="15 3 21 3 21 9"></polyline>
-                                                <line x1="10" y1="14" x2="21" y2="3"></line>
-                                            </svg>
-                                            Live Demo
-                                        </a>
-                                    )}
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
+  return (
+    <section
+      id="projects"
+      className="relative border-b border-[var(--border-hairline)] py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-6">
+        <Reveal>
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <span className="font-mono-meta">// 03 — SELECTED WORK</span>
+              <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-[var(--text-platinum)] sm:text-3xl">
+                Systems &amp; Product Engineering
+              </h2>
             </div>
 
-            {/* UI Preview Modal */}
-            {previewProject && (
-                <div className="project-modal-backdrop" onClick={() => setPreviewProject(null)} role="dialog" aria-modal="true" aria-label={previewProject.title}>
-                    <div className="project-modal-content" onClick={(e) => e.stopPropagation()}>
-                        <div className="project-modal-header">
-                            <div>
-                                <span className="project-arch-tag">{previewProject.architecture}</span>
-                                <h3 className="project-modal-title">{previewProject.title}</h3>
-                            </div>
-                            <button type="button" className="project-modal-close" onClick={() => setPreviewProject(null)} aria-label="Close preview">
-                                &times;
-                            </button>
+            {/* Minimal Underline Filter Bar */}
+            <div
+              className="flex flex-wrap items-center gap-1 border-b border-[var(--border-hairline)]"
+              role="tablist"
+              aria-label="Filter projects"
+            >
+              {filterTabs.map((tab) => {
+                const isActive = activeFilter === tab;
+                return (
+                  <button
+                    key={tab}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveFilter(tab)}
+                    className={`relative px-3 pb-2.5 pt-1 text-[13px] font-medium transition-colors cursor-pointer ${
+                      isActive
+                        ? 'text-[var(--text-platinum)]'
+                        : 'text-[var(--text-steel)] hover:text-[var(--text-muted)]'
+                    }`}
+                  >
+                    {tab}
+                    {isActive && (
+                      <Motion.div
+                        layoutId="projectFilterUnderline"
+                        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                        className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[var(--text-titanium)]"
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Tier 1: Flagship Case Studies (Asymmetric Split Cards) */}
+        {visibleFlagship.length > 0 && (
+          <div className="mt-10 space-y-6">
+            {visibleFlagship.map((project, idx) => (
+              <Reveal key={project.id} delay={idx * 0.04}>
+                <SpotlightCard className="rounded-[12px]">
+                  <div className="grid grid-cols-1 lg:grid-cols-12">
+                    {/* Visual Side: Minimal Browser Frame (7 cols) */}
+                    <div
+                      onClick={() => setSelectedProject(project)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') setSelectedProject(project);
+                      }}
+                      aria-label={`Inspect ${project.title} architecture and UI`}
+                      className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-hairline)] bg-[var(--bg-canvas)]/60 p-4 sm:p-5 cursor-pointer group/frame"
+                    >
+                      <div className="overflow-hidden rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+                        <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-3.5 py-2">
+                          <div className="flex items-center gap-1.5">
+                            <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
+                            <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
+                            <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
+                          </div>
+                          <span className="font-mono-meta text-[10px] truncate max-w-[180px] sm:max-w-none">
+                            {project.domainLabel}
+                          </span>
+                          <span className="inline-flex items-center gap-1 font-mono-meta text-[10px] text-[var(--text-titanium)] opacity-80 group-hover/frame:opacity-100">
+                            <Expand size={11} strokeWidth={1.5} />
+                            Inspect
+                          </span>
                         </div>
-                        <div className="project-modal-image-wrap">
-                            <img src={previewProject.image} alt={previewProject.title} className="project-modal-image" />
+                        <div className="relative flex h-[220px] sm:h-[270px] items-center justify-center overflow-hidden p-3">
+                          <img
+                            src={project.image}
+                            alt={project.title}
+                            className="h-full w-full object-contain rounded-[4px] transition-transform duration-500 group-hover/frame:scale-[1.02]"
+                          />
                         </div>
-                        <p className="project-modal-desc">{previewProject.description}</p>
-                        <div className="project-modal-footer">
-                            <a href={previewProject.githubLink} className="p-btn p-btn-primary" target="_blank" rel="noopener noreferrer">
-                                View Source on GitHub
-                            </a>
-                            {previewProject.liveDemo && previewProject.liveDemo !== '#' && (
-                                <a href={previewProject.liveDemo} className="p-btn p-btn-secondary" target="_blank" rel="noopener noreferrer">
-                                    Open Live Site
-                                </a>
-                            )}
-                        </div>
+                      </div>
                     </div>
+
+                    {/* Content Side (5 cols) */}
+                    <div className="lg:col-span-5 flex flex-col justify-between p-6 sm:p-7">
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono-meta text-[var(--text-titanium)]">
+                            {project.index} · {project.tag}
+                          </span>
+                          {project.isLive && (
+                            <span className="inline-flex items-center gap-1.5 font-mono-meta text-[10px] text-[var(--signal-emerald)]">
+                              <span
+                                className="h-1.5 w-1.5 rounded-full"
+                                style={{ backgroundColor: 'var(--signal-emerald)' }}
+                              />
+                              LIVE
+                            </span>
+                          )}
+                        </div>
+
+                        <h3 className="mt-3 text-xl font-semibold tracking-[-0.025em] text-[var(--text-platinum)]">
+                          {project.title}
+                        </h3>
+
+                        <p className="mt-2.5 text-[14px] leading-[1.65] text-[var(--text-muted)]">
+                          {project.summary}
+                        </p>
+
+                        <div className="mt-5 flex flex-wrap gap-1.5">
+                          {project.techStack.map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-0.5 font-['Geist_Mono'] text-[11px] text-[var(--text-muted)]"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="mt-7 flex flex-wrap items-center gap-2.5 pt-5 border-t border-[var(--border-hairline)]">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProject(project)}
+                          className="inline-flex items-center gap-1.5 rounded-[6px] px-3.5 py-2 text-xs font-semibold transition-opacity hover:opacity-90 cursor-pointer"
+                          style={{
+                            backgroundColor: 'var(--btn-primary-bg)',
+                            color: 'var(--btn-primary-fg)',
+                          }}
+                        >
+                          <Expand size={13} strokeWidth={1.75} />
+                          <span>Inspect UI</span>
+                        </button>
+
+                        <a
+                          href={project.githubLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-2 text-xs font-medium text-[var(--text-platinum)] transition-colors hover:border-[var(--text-titanium)] no-underline"
+                        >
+                          <GithubIcon size={13} />
+                          <span>GitHub</span>
+                          <ArrowUpRight size={13} strokeWidth={1.5} />
+                        </a>
+
+                        {project.liveDemo && (
+                          <a
+                            href={project.liveDemo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-[6px] border border-[var(--border-hairline)] px-3 py-2 text-xs font-medium text-[var(--text-titanium)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-platinum)] no-underline"
+                          >
+                            <span>Live Demo</span>
+                            <ArrowUpRight size={13} strokeWidth={1.5} />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </SpotlightCard>
+              </Reveal>
+            ))}
+          </div>
+        )}
+
+        {/* Tier 2: Engineering Archive (Interactive Ledger Rows) */}
+        {visibleArchive.length > 0 && (
+          <Reveal delay={0.1} className="mt-12">
+            <div className="flex items-center justify-between">
+              <span className="font-mono-meta">// ENGINEERING ARCHIVE</span>
+              <span className="font-mono-meta">{visibleArchive.length} SYSTEMS</span>
+            </div>
+
+            <div className="mt-3 divide-y divide-[var(--border-hairline)] rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] overflow-hidden">
+              {visibleArchive.map((project) => (
+                <div
+                  key={project.id}
+                  onClick={() => setSelectedProject(project)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') setSelectedProject(project);
+                  }}
+                  className="group flex flex-col gap-3 px-5 py-4 transition-colors hover:bg-[var(--bg-surface-elevated)] md:grid md:grid-cols-12 md:items-center md:gap-4 cursor-pointer"
+                >
+                  <div className="md:col-span-1 font-mono-meta">{project.year}</div>
+
+                  <div className="md:col-span-4 flex items-center gap-2.5">
+                    <span className="text-[14.5px] font-medium text-[var(--text-platinum)]">
+                      {project.title}
+                    </span>
+                    {project.isLive && (
+                      <span
+                        className="h-1.5 w-1.5 rounded-full shrink-0"
+                        style={{ backgroundColor: 'var(--signal-emerald)' }}
+                        title="Live deployment"
+                      />
+                    )}
+                  </div>
+
+                  <div className="md:col-span-4 font-mono-meta text-[var(--text-muted)]">
+                    {project.architectureLabel}
+                  </div>
+
+                  <div
+                    className="md:col-span-3 flex items-center justify-start md:justify-end gap-3"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-titanium)] hover:text-[var(--text-platinum)] cursor-pointer"
+                    >
+                      <Expand size={12} strokeWidth={1.5} />
+                      <span>Preview</span>
+                    </button>
+
+                    <a
+                      href={project.githubLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-platinum)] no-underline"
+                    >
+                      <span>GitHub</span>
+                      <ArrowUpRight size={12} strokeWidth={1.5} />
+                    </a>
+
+                    {project.liveDemo && (
+                      <a
+                        href={project.liveDemo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-platinum)] hover:underline no-underline"
+                      >
+                        <span>Live</span>
+                        <ArrowUpRight size={12} strokeWidth={1.5} />
+                      </a>
+                    )}
+                  </div>
                 </div>
-            )}
-        </section>
-    );
+              ))}
+            </div>
+          </Reveal>
+        )}
+      </div>
+
+      {/* Slide-Over Architecture & UI Drawer */}
+      <ProjectDrawer
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
+    </section>
+  );
 };
 
 export default Projects;

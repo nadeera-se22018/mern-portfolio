@@ -1,53 +1,79 @@
-import React from 'react';
-import './Articles.css';
-import article1Img from '../assets/pfartical1.png';
-import article2Img from '../assets/pfartical2.png';
+import { ArrowUpRight } from 'lucide-react';
+import Reveal from './Reveal';
+
+const articlesData = [
+  {
+    index: '01',
+    topic: 'MACHINE LEARNING',
+    title: 'An In-Depth Guide to Machine Learning: From Fundamentals to Your First Model',
+    takeaway:
+      'Core supervised and unsupervised workflows, feature pipelines, and end-to-end model evaluation with practical implementation notes.',
+    link: 'https://medium.com/@kasunnadeera100/an-in-depth-guide-to-machine-learning-from-fundamental-concepts-to-your-first-model-53db7d1dccb6',
+  },
+  {
+    index: '02',
+    topic: 'REACT ARCHITECTURE',
+    title: 'Mastering React Performance Optimization: The Ultimate Guide',
+    takeaway:
+      'Preventing unnecessary reconciliation cycles via memoization boundaries, code-splitting strategies, and predictable UI state architecture.',
+    link: 'https://medium.com/@kasunnadeera100/mastering-react-performance-optimization-the-ultimate-guide-60d6c48dbef8',
+  },
+];
 
 const Articles = () => {
-  const articlesData = [
-    {
-      id: 1,
-      title: 'An In-Depth Guide to Machine Learning',
-      excerpt: 'Explore the fundamental concepts of machine learning algorithms, their applications, and how to build your first model from scratch using modern frameworks.',
-      link: 'https://medium.com/@kasunnadeera100/an-in-depth-guide-to-machine-learning-from-fundamental-concepts-to-your-first-model-53db7d1dccb6',
-      image: article1Img
-    },
-    {
-      id: 2,
-      title: 'Mastering React Performance Optimization',
-      excerpt: 'Learn advanced techniques for optimizing your React applications, including memoization, code splitting, and managing complex UI state cleanly.',
-      link: 'https://medium.com/@kasunnadeera100/mastering-react-performance-optimization-the-ultimate-guide-60d6c48dbef8',
-      image: article2Img
-    }
-  ];
-
   return (
-    <section className="articles-section" id="articles">
-      <div className="container">
-        <div className="section-header">
-          <h2 className="section-title">Latest <span className="gradient-text">Articles</span></h2>
-        </div>
-        <div className="articles-grid">
-          {articlesData.map(article => (
-            <div className="article-card" key={article.id}>
-              <div className="article-image-container">
-                <img src={article.image} alt={article.title} className="article-image" />
-              </div>
-              <div className="article-content">
-                <h3 className="article-title">{article.title}</h3>
-                <p className="article-excerpt">{article.excerpt}</p>
-                <a href={article.link} className="read-medium-btn" target="_blank" rel="noopener noreferrer">
-                  <span>Read on Medium</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="external-icon">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
+    <section
+      id="articles"
+      className="relative border-b border-[var(--border-hairline)] py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-6">
+        <Reveal>
+          <span className="font-mono-meta">// 04 — TECHNICAL WRITING</span>
+          <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-[var(--text-platinum)] sm:text-3xl">
+            Engineering Notes &amp; Publications
+          </h2>
+        </Reveal>
+
+        <Reveal delay={0.06}>
+          <div className="mt-8 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
+            {articlesData.map((article) => (
+              <a
+                key={article.index}
+                href={article.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group grid grid-cols-1 gap-4 py-7 px-3 -mx-3 rounded-[8px] transition-colors hover:bg-[var(--bg-surface)] md:grid-cols-12 md:items-center md:gap-6 no-underline"
+              >
+                <div className="md:col-span-3 flex items-center gap-3">
+                  <span className="font-mono-meta text-[var(--text-titanium)]">
+                    {article.index}
+                  </span>
+                  <span className="font-mono-meta">{article.topic}</span>
+                </div>
+
+                <div className="md:col-span-7">
+                  <h3 className="text-[17px] font-semibold tracking-[-0.02em] text-[var(--text-platinum)] group-hover:underline decoration-[var(--border-strong)] underline-offset-4">
+                    {article.title}
+                  </h3>
+                  <p className="mt-1.5 text-[14px] leading-[1.6] text-[var(--text-muted)]">
+                    {article.takeaway}
+                  </p>
+                </div>
+
+                <div className="md:col-span-2 flex md:justify-end">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-titanium)] transition-colors group-hover:text-[var(--text-platinum)]">
+                    <span>Medium</span>
+                    <ArrowUpRight
+                      size={14}
+                      strokeWidth={1.5}
+                      className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

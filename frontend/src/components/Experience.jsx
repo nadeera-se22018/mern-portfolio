@@ -1,211 +1,257 @@
-import React from 'react';
-import './Experience.css';
+import { ArrowUpRight } from 'lucide-react';
 import navitsaLogo from '../assets/navitsa-logo.png';
 import uokLogo from '../assets/uok-logo.png';
 import sastralayaLogo from '../assets/sastralaya-logo.jpg';
+import Reveal from './Reveal';
 
-const ExternalArrowIcon = () => (
-    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="exp-link-icon">
-        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-        <polyline points="15 3 21 3 21 9"></polyline>
-        <line x1="10" y1="14" x2="21" y2="3"></line>
-    </svg>
-);
+const experienceBullets = [
+  'Contribute to the end-to-end development and enhancement of enterprise ERP business applications using C# and .NET.',
+  'Design, build, and maintain RESTful APIs to support seamless communication across internal ERP modules and external integrations.',
+  'Develop and optimize SQL Server database schemas, complex queries, and stored procedures to improve data integrity and performance.',
+  'Diagnose and resolve production software defects, enhance existing workflows, and collaborate with senior engineers via Git team workflows.',
+];
+
+const educationList = [
+  {
+    degree: 'B.Sc. (Hons.) in Software Engineering',
+    institution: 'University of Kelaniya',
+    url: 'https://www.kln.ac.lk/',
+    logo: uokLogo,
+    period: 'APR 2024 — PRESENT (FINAL YEAR)',
+    location: 'Kelaniya, Sri Lanka',
+    details:
+      'Specialization Domains: Net-Centric Applications, Data Science & Engineering Applications, Health Informatics Applications.',
+  },
+  {
+    degree: 'G.C.E. Advanced Level (Physical Science)',
+    institution: 'Ananda Sastralaya National School',
+    url: 'https://sastralaya.lk/',
+    logo: sastralayaLogo,
+    period: 'FEB 2008 — JAN 2022',
+    location: 'Matugama, Sri Lanka',
+    details: 'Z-Score: 1.5365',
+  },
+];
+
+const certifications = [
+  {
+    title: 'Introduction to Cloud',
+    issuer: 'AWS Educate',
+    url: 'https://www.credly.com/badges/264dd7dd-92cc-4c6b-8a09-18608933baae/linked_in_profile',
+  },
+  {
+    title: 'Java Intermediate',
+    issuer: 'Sololearn',
+    url: 'https://www.sololearn.com/en/certificates/CC-EGM0R4JB',
+  },
+  {
+    title: 'Kubernetes for Absolute Beginners',
+    issuer: 'KodeKloud',
+    url: 'https://learn.kodekloud.com/certificate/55ac2a34-994a-495b-89c8-953ebdf62d7e',
+  },
+];
+
+const leadership = [
+  {
+    role: 'Student Ambassador',
+    org: 'IEEE Innovation Nation Sri Lanka',
+    period: 'APR 2025 — MAR 2026',
+  },
+  {
+    role: 'Organizing Committee Member',
+    org: 'IEEE Xtreme 19.0 Global Programming Competition',
+    period: 'SEP — OCT 2025',
+  },
+  {
+    role: 'Event Coordinator',
+    org: 'Open Day 2025, Faculty of Science, University of Kelaniya',
+    period: 'APR — MAY 2025',
+  },
+];
 
 const Experience = () => {
-    const experienceList = [
-        {
-            role: 'Software Engineer Intern',
-            company: 'Navitsa Technologies (Full-time)',
-            url: 'https://navitsa.com/',
-            logo: navitsaLogo,
-            logoType: 'wide',
-            period: 'Aug 2026 – Present',
-            location: 'Maharagama, Sri Lanka (Hybrid)',
-            highlights: [
-                'Contribute to the end-to-end development and enhancement of enterprise ERP business applications using C# and .NET.',
-                'Design, build, and maintain RESTful APIs to support seamless communication across internal ERP modules and external integrations.',
-                'Develop and optimize SQL Server database schemas, complex queries, and stored procedures to improve data integrity and performance.',
-                'Diagnose and resolve production software defects, enhance existing workflows, and collaborate with senior engineers via Git team workflows.'
-            ],
-            tags: ['C#', '.NET', 'ASP.NET', 'SQL Server', 'RESTful APIs', 'Git']
-        }
-    ];
+  return (
+    <section
+      id="experience"
+      className="relative border-b border-[var(--border-hairline)] py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-6">
+        <Reveal>
+          <span className="font-mono-meta">// 02 — EXPERIENCE &amp; CREDENTIALS</span>
+          <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-[var(--text-platinum)] sm:text-3xl">
+            Career Trajectory &amp; Academic Foundation
+          </h2>
+        </Reveal>
 
-    const educationList = [
-        {
-            degree: 'B.Sc. (Hons.) in Software Engineering',
-            institution: 'University of Kelaniya',
-            url: 'https://www.kln.ac.lk/',
-            logo: uokLogo,
-            logoType: 'crest',
-            period: 'Apr 2024 – Present (Final Year)',
-            location: 'Kelaniya, Sri Lanka',
-            details: 'Specialization Domains: Net-Centric Applications, Data Science & Engineering Applications, Health Informatics Applications'
-        },
-        {
-            degree: 'G.C.E. Advanced Level (Physical Science Stream)',
-            institution: 'Ananda Sastralaya National School',
-            url: 'https://sastralaya.lk/',
-            logo: sastralayaLogo,
-            logoType: 'crest',
-            period: 'Feb 2008 – Jan 2022',
-            location: 'Matugama, Sri Lanka',
-            details: 'Z-Score: 1.5365'
-        }
-    ];
-
-    const certifications = [
-        {
-            title: 'Introduction to Cloud',
-            issuer: 'AWS Educate',
-            url: 'https://www.credly.com/badges/264dd7dd-92cc-4c6b-8a09-18608933baae/linked_in_profile'
-        },
-        {
-            title: 'Java Intermediate',
-            issuer: 'Sololearn',
-            url: 'https://www.sololearn.com/en/certificates/CC-EGM0R4JB'
-        },
-        {
-            title: 'Kubernetes for Absolute Beginners',
-            issuer: 'KodeKloud',
-            url: 'https://learn.kodekloud.com/certificate/55ac2a34-994a-495b-89c8-953ebdf62d7e'
-        }
-    ];
-
-    const leadership = [
-        {
-            role: 'Student Ambassador',
-            org: 'IEEE Innovation Nation Sri Lanka',
-            period: 'Apr 2025 – Mar 2026'
-        },
-        {
-            role: 'Organizing Committee Member',
-            org: 'IEEE Xtreme 19.0 Global Programming Competition',
-            period: 'Sep 2025 – Oct 2025'
-        },
-        {
-            role: 'Event Coordinator',
-            org: 'Open Day 2025, Faculty of Science, University of Kelaniya',
-            period: 'Apr 2025 – May 2025'
-        }
-    ];
-
-    return (
-        <section className="experience-section" id="experience">
-            <div className="container">
-                <div className="section-header align-center">
-                    <h2 className="section-title">Experience & <span className="gradient-text">Education</span></h2>
-                    <p className="section-subtitle">Industry experience, academic background, certifications & leadership</p>
-                </div>
-
-                {/* Professional Experience */}
-                <div className="exp-block">
-                    <h3 className="exp-block-heading">Professional Experience</h3>
-                    <div className="exp-cards">
-                        {experienceList.map((exp, idx) => (
-                            <div className="exp-card glass-panel" key={idx}>
-                                <div className="exp-card-header">
-                                    <div className="exp-identity">
-                                        <a href={exp.url} target="_blank" rel="noopener noreferrer" className={`exp-logo-badge ${exp.logoType}`} aria-label={exp.company}>
-                                            <img src={exp.logo} alt={exp.company} className="exp-logo-img" />
-                                        </a>
-                                        <div>
-                                            <h4 className="exp-role">{exp.role}</h4>
-                                            <a href={exp.url} target="_blank" rel="noopener noreferrer" className="exp-company-link">
-                                                <span>{exp.company}</span>
-                                                <ExternalArrowIcon />
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div className="exp-meta">
-                                        <span className="exp-period">{exp.period}</span>
-                                        <span className="exp-location">{exp.location}</span>
-                                    </div>
-                                </div>
-                                <ul className="exp-highlights">
-                                    {exp.highlights.map((item, i) => (
-                                        <li key={i}>{item}</li>
-                                    ))}
-                                </ul>
-                                <div className="exp-tags">
-                                    {exp.tags.map((tag, i) => (
-                                        <span className="exp-tag" key={i}>{tag}</span>
-                                    ))}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Education & Credentials Grid */}
-                <div className="exp-two-col">
-                    {/* Education */}
-                    <div className="exp-block">
-                        <h3 className="exp-block-heading">Education</h3>
-                        <div className="exp-stack">
-                            {educationList.map((edu, idx) => (
-                                <div className="exp-card glass-panel" key={idx}>
-                                    <div className="exp-card-header">
-                                        <div className="exp-identity">
-                                            <a href={edu.url} target="_blank" rel="noopener noreferrer" className={`exp-logo-badge ${edu.logoType}`} aria-label={edu.institution}>
-                                                <img src={edu.logo} alt={edu.institution} className="exp-logo-img" />
-                                            </a>
-                                            <div>
-                                                <h4 className="exp-role">{edu.degree}</h4>
-                                                <a href={edu.url} target="_blank" rel="noopener noreferrer" className="exp-company-link">
-                                                    <span>{edu.institution}</span>
-                                                    <ExternalArrowIcon />
-                                                </a>
-                                            </div>
-                                        </div>
-                                        <div className="exp-meta">
-                                            <span className="exp-period">{edu.period}</span>
-                                            <span className="exp-location">{edu.location}</span>
-                                        </div>
-                                    </div>
-                                    <p className="exp-details">{edu.details}</p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Certifications & Leadership */}
-                    <div className="exp-block">
-                        <h3 className="exp-block-heading">Certifications & Leadership</h3>
-                        <div className="exp-stack">
-                            <div className="exp-card glass-panel">
-                                <h4 className="exp-sub-title">Certifications</h4>
-                                <ul className="exp-compact-list">
-                                    {certifications.map((cert, idx) => (
-                                        <li key={idx}>
-                                            <a href={cert.url} target="_blank" rel="noopener noreferrer" className="exp-cert-link">
-                                                <span className="exp-item-primary">{cert.title}</span>
-                                                <ExternalArrowIcon />
-                                            </a>
-                                            <span className="exp-item-secondary">{cert.issuer}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-
-                            <div className="exp-card glass-panel">
-                                <h4 className="exp-sub-title">Leadership & Volunteering</h4>
-                                <ul className="exp-compact-list">
-                                    {leadership.map((item, idx) => (
-                                        <li key={idx}>
-                                            <span className="exp-item-primary">{item.role} — {item.org}</span>
-                                            <span className="exp-item-secondary">{item.period}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        {/* Swiss Ledger: Professional Experience */}
+        <Reveal delay={0.05}>
+          <div className="mt-10 border-t border-b border-[var(--border-hairline)] py-9 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {/* Left Sticky Timeframe Column (3 cols) */}
+            <div className="lg:col-span-3 lg:sticky lg:top-24 lg:self-start">
+              <div className="font-mono-meta text-[var(--text-platinum)]">
+                AUG 2026 — PRESENT
+              </div>
+              <div className="mt-1.5 font-mono-meta">
+                MAHARAGAMA, LK · HYBRID
+              </div>
+              <div className="mt-1 font-mono-meta">
+                FULL-TIME INTERNSHIP
+              </div>
             </div>
-        </section>
-    );
+
+            {/* Right Role & Impact Column (9 cols) */}
+            <div className="lg:col-span-9">
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href="https://navitsa.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Navitsa Technologies"
+                  className="flex h-10 w-16 shrink-0 items-center justify-center rounded-[6px] border border-[var(--border-hairline)] bg-white px-2 py-1 transition-transform hover:scale-105"
+                >
+                  <img
+                    src={navitsaLogo}
+                    alt="Navitsa Technologies"
+                    className="h-full w-full object-contain"
+                  />
+                </a>
+                <div>
+                  <h3 className="text-lg font-semibold tracking-[-0.02em] text-[var(--text-platinum)]">
+                    Software Engineer Intern
+                  </h3>
+                  <a
+                    href="https://navitsa.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-sm font-medium text-[var(--text-titanium)] transition-colors hover:text-[var(--text-platinum)] no-underline"
+                  >
+                    <span>Navitsa Technologies</span>
+                    <ArrowUpRight size={14} strokeWidth={1.5} />
+                  </a>
+                </div>
+              </div>
+
+              <ul className="mt-5 space-y-2.5">
+                {experienceBullets.map((item, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3 text-[14.5px] leading-[1.65] text-[var(--text-muted)]"
+                  >
+                    <span className="mt-[2px] text-[var(--text-steel)] select-none" aria-hidden="true">
+                      —
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-6 font-mono-meta text-[var(--text-titanium)]">
+                C# · .NET · ASP.NET · SQL SERVER · RESTFUL APIS · GIT
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Compact 2-Column Index: Education (Left) + Certifications & Leadership (Right) */}
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
+          {/* Education Column */}
+          <Reveal delay={0.08} className="lg:col-span-6">
+            <span className="font-mono-meta">// EDUCATION</span>
+            <div className="mt-4 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
+              {educationList.map((edu) => (
+                <div key={edu.degree} className="py-5">
+                  <div className="flex items-start gap-3.5">
+                    <a
+                      href={edu.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={edu.institution}
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-white p-1 transition-transform hover:scale-105 overflow-hidden"
+                    >
+                      <img
+                        src={edu.logo}
+                        alt={edu.institution}
+                        className="h-full w-full object-contain rounded-full"
+                      />
+                    </a>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 className="text-[15px] font-semibold tracking-[-0.015em] text-[var(--text-platinum)]">
+                          {edu.degree}
+                        </h3>
+                        <span className="font-mono-meta shrink-0">{edu.period}</span>
+                      </div>
+                      <a
+                        href={edu.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-0.5 inline-flex items-center gap-1 text-[13.5px] font-medium text-[var(--text-titanium)] hover:text-[var(--text-platinum)] no-underline"
+                      >
+                        <span>{edu.institution}</span>
+                        <ArrowUpRight size={13} strokeWidth={1.5} />
+                      </a>
+                      <p className="mt-2 text-[13.5px] leading-[1.6] text-[var(--text-muted)]">
+                        {edu.details}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+
+          {/* Certifications & Leadership Column */}
+          <Reveal delay={0.12} className="lg:col-span-6 space-y-8">
+            <div>
+              <span className="font-mono-meta">// VERIFIED CERTIFICATIONS</span>
+              <div className="mt-4 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
+                {certifications.map((cert) => (
+                  <a
+                    key={cert.title}
+                    href={cert.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-4 py-3.5 transition-colors hover:bg-[var(--bg-surface-elevated)] px-2 -mx-2 rounded-[6px] no-underline"
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="text-[14px] font-medium text-[var(--text-platinum)] truncate">
+                        {cert.title}
+                      </span>
+                      <ArrowUpRight
+                        size={14}
+                        strokeWidth={1.5}
+                        className="shrink-0 text-[var(--text-steel)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--text-platinum)]"
+                      />
+                    </div>
+                    <span className="font-mono-meta shrink-0">{cert.issuer}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <span className="font-mono-meta">// LEADERSHIP &amp; VOLUNTEERING</span>
+              <div className="mt-4 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
+                {leadership.map((item) => (
+                  <div
+                    key={item.role}
+                    className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 py-3.5"
+                  >
+                    <div className="text-[14px] text-[var(--text-muted)]">
+                      <span className="font-medium text-[var(--text-platinum)]">{item.role}</span>
+                      {' — '}
+                      <span>{item.org}</span>
+                    </div>
+                    <span className="font-mono-meta shrink-0">{item.period}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default Experience;
