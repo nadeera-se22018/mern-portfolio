@@ -12,33 +12,17 @@ import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 
 function App() {
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    return localStorage.getItem('theme') !== 'light';
-  });
   const [isCmdOpen, setIsCmdOpen] = useState(false);
 
   useEffect(() => {
-    const themeValue = isDarkMode ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', themeValue);
-    localStorage.setItem('theme', themeValue);
-  }, [isDarkMode]);
-
-  const toggleTheme = () => setIsDarkMode((prev) => !prev);
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }, []);
 
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-platinum)]">
-      <Navbar
-        isDarkMode={isDarkMode}
-        onToggleTheme={toggleTheme}
-        onOpenCommandPalette={() => setIsCmdOpen(true)}
-      />
+      <Navbar onOpenCommandPalette={() => setIsCmdOpen(true)} />
 
-      <CommandPalette
-        open={isCmdOpen}
-        onOpenChange={setIsCmdOpen}
-        isDarkMode={isDarkMode}
-        onToggleTheme={toggleTheme}
-      />
+      <CommandPalette open={isCmdOpen} onOpenChange={setIsCmdOpen} />
 
       <main>
         <Hero />

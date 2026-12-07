@@ -10,13 +10,11 @@ import {
   FolderGit2,
   Layers,
   Mail,
-  Moon,
   PenLine,
-  Sun,
   X,
 } from 'lucide-react';
 
-const CommandPalette = ({ open, onOpenChange, isDarkMode, onToggleTheme }) => {
+const CommandPalette = ({ open, onOpenChange }) => {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -154,18 +152,6 @@ const CommandPalette = ({ open, onOpenChange, isDarkMode, onToggleTheme }) => {
                   Open Resume (PDF)
                 </span>
                 <ArrowUpRight size={14} strokeWidth={1.5} />
-              </Command.Item>
-              <Command.Item
-                onSelect={() => {
-                  onToggleTheme();
-                  onOpenChange(false);
-                }}
-              >
-                <span className="flex items-center gap-2.5">
-                  {isDarkMode ? <Sun size={15} strokeWidth={1.5} /> : <Moon size={15} strokeWidth={1.5} />}
-                  Switch to {isDarkMode ? 'Light' : 'Dark'} Mode
-                </span>
-                <span className="font-mono-meta">THEME</span>
               </Command.Item>
             </Command.Group>
 

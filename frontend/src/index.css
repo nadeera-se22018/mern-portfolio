@@ -20,26 +20,6 @@
   --grid-line: rgba(255, 255, 255, 0.03);
 }
 
-[data-theme='light'] {
-  --bg-canvas: #FAFAFA;
-  --bg-nav: rgba(250, 250, 250, 0.86);
-  --bg-surface: #FFFFFF;
-  --bg-surface-elevated: #F4F4F5;
-  --border-hairline: #E4E4E7;
-  --border-strong: #D4D4D8;
-  --text-platinum: #18181B;
-  --text-titanium: #3F3F46;
-  --text-muted: #52525B;
-  --text-steel: #71717A;
-  --btn-primary-bg: #18181B;
-  --btn-primary-fg: #FAFAFA;
-  --signal-emerald: #059669;
-  --specular-edge: linear-gradient(90deg, transparent, rgba(24, 24, 27, 0.14), transparent);
-  --spotlight-color: rgba(24, 24, 27, 0.05);
-  --headline-gradient: linear-gradient(180deg, #09090B 0%, #52525B 100%);
-  --grid-line: rgba(0, 0, 0, 0.035);
-}
-
 @layer base {
   html {
     scroll-behavior: smooth;

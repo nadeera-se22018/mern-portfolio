@@ -7,9 +7,7 @@ import {
   Layers,
   Mail,
   Menu,
-  Moon,
   PenLine,
-  Sun,
   X,
 } from 'lucide-react';
 
@@ -21,7 +19,7 @@ const navLinks = [
   { label: 'Contact', href: '#contact-section', icon: Mail },
 ];
 
-const Navbar = ({ isDarkMode, onToggleTheme, onOpenCommandPalette }) => {
+const Navbar = ({ onOpenCommandPalette }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -56,7 +54,7 @@ const Navbar = ({ isDarkMode, onToggleTheme, onOpenCommandPalette }) => {
           ))}
         </nav>
 
-        {/* Right: Ordered Action Controls (Command Palette -> Theme -> Resume -> Mobile Menu) */}
+        {/* Right: Ordered Action Controls (Command Palette -> Resume -> Mobile Menu) */}
         <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
@@ -67,16 +65,6 @@ const Navbar = ({ isDarkMode, onToggleTheme, onOpenCommandPalette }) => {
           >
             <Command size={13} strokeWidth={1.5} />
             <span className="hidden sm:inline font-['Geist_Mono'] text-[11px]">K</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-platinum)] cursor-pointer"
-            aria-label="Toggle color theme"
-            title={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-          >
-            {isDarkMode ? <Sun size={15} strokeWidth={1.5} /> : <Moon size={15} strokeWidth={1.5} />}
           </button>
 
           <a

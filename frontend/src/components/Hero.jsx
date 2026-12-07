@@ -11,8 +11,8 @@ const Hero = () => {
       className="relative border-b border-[var(--border-hairline)] pt-24 pb-14 sm:pt-28 sm:pb-20 lg:pt-36 lg:pb-28"
     >
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
-        {/* Left: Editorial Copy (7 columns) */}
-        <Reveal className="lg:col-span-7">
+        {/* Left on Desktop, Bottom on Mobile: Editorial Copy (7 columns) */}
+        <Reveal className="order-2 lg:order-1 lg:col-span-7">
           <div className="inline-flex max-w-full items-center gap-2.5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5">
             <span
               className="h-2 w-2 shrink-0 rounded-full animate-pulse"
@@ -99,8 +99,8 @@ const Hero = () => {
           </div>
         </Reveal>
 
-        {/* Right: Editorial Framed Portrait Card (5 columns) */}
-        <Reveal delay={0.08} className="lg:col-span-5">
+        {/* Right on Desktop, Top on Mobile: Editorial Framed Portrait Card (5 columns) */}
+        <Reveal delay={0.08} className="order-1 lg:order-2 lg:col-span-5">
           <SpotlightCard className="mx-auto max-w-[300px] sm:max-w-md rounded-[12px]">
             <div className="arch-grid-bg relative flex flex-col justify-end pt-5 px-5 sm:pt-6 sm:px-6 overflow-hidden">
               <div className="relative mx-auto w-full max-w-[320px] aspect-[4/4.6] flex items-end justify-center">
