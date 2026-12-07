@@ -65,19 +65,88 @@
     flex-wrap: wrap;
 }
 
+.exp-identity {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.exp-logo-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #ffffff;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.exp-logo-badge:hover {
+    transform: scale(1.06);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
+}
+
+.exp-logo-badge.crest {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    padding: 3px;
+}
+
+.exp-logo-badge.wide {
+    width: 72px;
+    height: 48px;
+    border-radius: 12px;
+    padding: 5px 8px;
+}
+
+.exp-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
 .exp-role {
-    font-size: 1.2rem;
+    font-size: 1.16rem;
     font-weight: 700;
     color: var(--text-primary);
     margin-bottom: 0.25rem;
 }
 
-.exp-company {
-    font-size: 0.98rem;
+.exp-company-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.96rem;
     font-weight: 600;
+    text-decoration: none;
+    color: var(--accent-color);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.exp-company-link span {
     background: var(--accent-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+}
+
+.exp-company-link:hover {
+    opacity: 0.85;
+    transform: translateX(2px);
+}
+
+.exp-link-icon {
+    flex-shrink: 0;
+    opacity: 0.75;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.exp-company-link:hover .exp-link-icon,
+.exp-cert-link:hover .exp-link-icon {
+    transform: translate(2px, -2px);
+    opacity: 1;
 }
 
 .exp-meta {
@@ -181,6 +250,20 @@
     font-size: 0.94rem;
     font-weight: 500;
     color: var(--text-primary);
+}
+
+.exp-cert-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: color 0.2s ease;
+}
+
+.exp-cert-link:hover,
+.exp-cert-link:hover .exp-item-primary {
+    color: var(--accent-color);
 }
 
 .exp-item-secondary {

@@ -1,11 +1,25 @@
 import React from 'react';
 import './Experience.css';
+import navitsaLogo from '../assets/navitsa-logo.png';
+import uokLogo from '../assets/uok-logo.png';
+import sastralayaLogo from '../assets/sastralaya-logo.jpg';
+
+const ExternalArrowIcon = () => (
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="exp-link-icon">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <line x1="10" y1="14" x2="21" y2="3"></line>
+    </svg>
+);
 
 const Experience = () => {
     const experienceList = [
         {
             role: 'Software Engineer Intern',
             company: 'Navitsa Technologies (Full-time)',
+            url: 'https://navitsa.com/',
+            logo: navitsaLogo,
+            logoType: 'wide',
             period: 'Aug 2026 – Present',
             location: 'Maharagama, Sri Lanka (Hybrid)',
             highlights: [
@@ -22,6 +36,9 @@ const Experience = () => {
         {
             degree: 'B.Sc. (Hons.) in Software Engineering',
             institution: 'University of Kelaniya',
+            url: 'https://www.kln.ac.lk/',
+            logo: uokLogo,
+            logoType: 'crest',
             period: 'Apr 2024 – Present (Final Year)',
             location: 'Kelaniya, Sri Lanka',
             details: 'Specialization Domains: Net-Centric Applications, Data Science & Engineering Applications, Health Informatics Applications'
@@ -29,6 +46,9 @@ const Experience = () => {
         {
             degree: 'G.C.E. Advanced Level (Physical Science Stream)',
             institution: 'Ananda Sastralaya National School',
+            url: 'https://sastralaya.lk/',
+            logo: sastralayaLogo,
+            logoType: 'crest',
             period: 'Feb 2008 – Jan 2022',
             location: 'Matugama, Sri Lanka',
             details: 'Z-Score: 1.5365'
@@ -36,9 +56,21 @@ const Experience = () => {
     ];
 
     const certifications = [
-        { title: 'Introduction to Cloud', issuer: 'AWS Educate' },
-        { title: 'Java Intermediate', issuer: 'Sololearn' },
-        { title: 'Kubernetes for Absolute Beginners', issuer: 'KodeKloud' }
+        {
+            title: 'Introduction to Cloud',
+            issuer: 'AWS Educate',
+            url: 'https://www.credly.com/badges/264dd7dd-92cc-4c6b-8a09-18608933baae/linked_in_profile'
+        },
+        {
+            title: 'Java Intermediate',
+            issuer: 'Sololearn',
+            url: 'https://www.sololearn.com/en/certificates/CC-EGM0R4JB'
+        },
+        {
+            title: 'Kubernetes for Absolute Beginners',
+            issuer: 'KodeKloud',
+            url: 'https://learn.kodekloud.com/certificate/55ac2a34-994a-495b-89c8-953ebdf62d7e'
+        }
     ];
 
     const leadership = [
@@ -74,9 +106,17 @@ const Experience = () => {
                         {experienceList.map((exp, idx) => (
                             <div className="exp-card glass-panel" key={idx}>
                                 <div className="exp-card-header">
-                                    <div>
-                                        <h4 className="exp-role">{exp.role}</h4>
-                                        <p className="exp-company">{exp.company}</p>
+                                    <div className="exp-identity">
+                                        <a href={exp.url} target="_blank" rel="noopener noreferrer" className={`exp-logo-badge ${exp.logoType}`} aria-label={exp.company}>
+                                            <img src={exp.logo} alt={exp.company} className="exp-logo-img" />
+                                        </a>
+                                        <div>
+                                            <h4 className="exp-role">{exp.role}</h4>
+                                            <a href={exp.url} target="_blank" rel="noopener noreferrer" className="exp-company-link">
+                                                <span>{exp.company}</span>
+                                                <ExternalArrowIcon />
+                                            </a>
+                                        </div>
                                     </div>
                                     <div className="exp-meta">
                                         <span className="exp-period">{exp.period}</span>
@@ -107,9 +147,17 @@ const Experience = () => {
                             {educationList.map((edu, idx) => (
                                 <div className="exp-card glass-panel" key={idx}>
                                     <div className="exp-card-header">
-                                        <div>
-                                            <h4 className="exp-role">{edu.degree}</h4>
-                                            <p className="exp-company">{edu.institution}</p>
+                                        <div className="exp-identity">
+                                            <a href={edu.url} target="_blank" rel="noopener noreferrer" className={`exp-logo-badge ${edu.logoType}`} aria-label={edu.institution}>
+                                                <img src={edu.logo} alt={edu.institution} className="exp-logo-img" />
+                                            </a>
+                                            <div>
+                                                <h4 className="exp-role">{edu.degree}</h4>
+                                                <a href={edu.url} target="_blank" rel="noopener noreferrer" className="exp-company-link">
+                                                    <span>{edu.institution}</span>
+                                                    <ExternalArrowIcon />
+                                                </a>
+                                            </div>
                                         </div>
                                         <div className="exp-meta">
                                             <span className="exp-period">{edu.period}</span>
@@ -131,7 +179,10 @@ const Experience = () => {
                                 <ul className="exp-compact-list">
                                     {certifications.map((cert, idx) => (
                                         <li key={idx}>
-                                            <span className="exp-item-primary">{cert.title}</span>
+                                            <a href={cert.url} target="_blank" rel="noopener noreferrer" className="exp-cert-link">
+                                                <span className="exp-item-primary">{cert.title}</span>
+                                                <ExternalArrowIcon />
+                                            </a>
                                             <span className="exp-item-secondary">{cert.issuer}</span>
                                         </li>
                                     ))}
