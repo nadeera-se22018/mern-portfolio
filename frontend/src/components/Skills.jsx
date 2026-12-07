@@ -62,11 +62,43 @@ const frontendTech = [
         )
     },
     {
-        name: 'Redux',
+        name: 'Redux / RTK Query',
         color: '#764ABC',
         icon: (
             <svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor">
                 <path d="M16.634 16.504c.87-.075 1.543-.84 1.5-1.754-.047-.914-.796-1.648-1.709-1.648h-.061a1.71 1.71 0 00-1.648 1.769c.03.479.226.869.494 1.153-1.048 2.038-2.621 3.536-5.005 4.795-1.603.838-3.296 1.154-4.944.93-1.378-.195-2.456-.81-3.116-1.799-.988-1.499-1.078-3.116-.255-4.734.6-1.17 1.499-2.023 2.099-2.443a9.96 9.96 0 01-.42-1.543C-.868 14.408-.416 18.752.932 20.805c1.004 1.498 3.057 2.456 5.304 2.456.6 0 1.23-.044 1.843-.194 3.897-.749 6.848-3.086 8.541-6.532zm5.348-3.746c-2.32-2.728-5.738-4.226-9.634-4.226h-.51c-.253-.554-.837-.899-1.498-.899h-.045c-.943 0-1.678.81-1.647 1.753.03.898.794 1.648 1.708 1.648h.074a1.69 1.69 0 001.499-1.049h.555c2.309 0 4.495.674 6.488 1.992 1.527 1.005 2.622 2.323 3.237 3.897.538 1.288.509 2.547-.045 3.597-.855 1.647-2.294 2.517-4.196 2.517-1.199 0-2.367-.375-2.967-.644-.36.298-.96.793-1.394 1.093 1.318.598 2.652.943 3.94.943 2.922 0 5.094-1.647 5.919-3.236.898-1.798.824-4.824-1.47-7.416zM6.49 17.042c.03.899.793 1.648 1.708 1.648h.06a1.688 1.688 0 001.648-1.768c0-.9-.779-1.647-1.693-1.647h-.06c-.06 0-.15 0-.226.029-1.243-2.098-1.768-4.347-1.572-6.772.12-1.828.72-3.417 1.797-4.735.9-1.124 2.593-1.68 3.747-1.708 3.236-.061 4.585 3.971 4.689 5.574l1.498.45C17.741 3.197 14.686.62 11.764.62 9.02.62 6.49 2.613 5.47 5.535 4.077 9.43 4.991 13.177 6.7 16.174c-.15.195-.24.539-.21.868z"/>
+            </svg>
+        )
+    },
+    {
+        name: 'Next.js',
+        color: '#ffffff',
+        icon: (
+            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor">
+                <path d="M11.572 0c-.176 0-.31.001-.358.007a19.76 19.76 0 0 1-.364.033C7.443.346 4.25 2.185 2.228 5.012a11.875 11.875 0 0 0-2.119 5.243c-.096.659-.108.854-.108 1.747s.012 1.089.108 1.748c.652 4.506 3.86 8.292 8.209 9.695.779.25 1.6.422 2.534.525.363.04 1.935.04 2.299 0 1.611-.178 2.977-.577 4.323-1.264.207-.106.247-.134.219-.158-.02-.013-.9-1.193-1.955-2.62l-1.919-2.592-2.404-3.558a338.739 338.739 0 0 0-2.422-3.556c-.009-.002-.018 1.579-.023 3.51-.007 3.38-.01 3.515-.052 3.595a.426.426 0 0 1-.206.214c-.075.037-.14.044-.495.044H7.81l-.108-.068a.438.438 0 0 1-.157-.171l-.05-.106.006-4.703.007-4.705.072-.092a.645.645 0 0 1 .174-.143c.096-.047.134-.051.54-.051.478 0 .558.018.682.154.035.038 1.337 1.999 2.895 4.361a10760.433 10760.433 0 0 0 4.735 7.17l1.9 2.879.096-.063a12.317 12.317 0 0 0 2.466-2.163 11.944 11.944 0 0 0 2.824-6.134c.096-.66.108-.854.108-1.748 0-.893-.012-1.088-.108-1.747-.652-4.506-3.859-8.292-8.208-9.695a12.597 12.597 0 0 0-2.499-.523A33.119 33.119 0 0 0 11.573 0zm4.069 7.217c.347 0 .408.005.486.047a.473.473 0 0 1 .237.277c.018.06.023 1.365.018 4.304l-.006 4.218-.744-1.14-.746-1.14v-3.066c0-1.982.01-3.097.023-3.15a.478.478 0 0 1 .233-.296c.096-.05.13-.054.5-.054z"/>
+            </svg>
+        )
+    },
+    {
+        name: 'Zustand',
+        color: '#E69F00',
+        icon: (
+            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="13" r="7"/>
+                <circle cx="7" cy="7" r="2.2"/>
+                <circle cx="17" cy="7" r="2.2"/>
+                <circle cx="10" cy="12" r="0.8" fill="currentColor"/>
+                <circle cx="14" cy="12" r="0.8" fill="currentColor"/>
+                <path d="M10.5 15.5c1 .8 2 .8 3 0"/>
+            </svg>
+        )
+    },
+    {
+        name: 'Vite',
+        color: '#646CFF',
+        icon: (
+            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor">
+                <path d="M23.88 3.55L12.64 23.62a.72.72 0 0 1-1.26 0L.12 3.55a.72.72 0 0 1 .76-1.06l11.12 2a.72.72 0 0 0 .25 0l10.88-2a.72.72 0 0 1 .75 1.06z"/>
             </svg>
         )
     }
@@ -101,11 +133,38 @@ const backendTech = [
         )
     },
     {
-        name: 'PHP',
-        color: '#777BB4',
+        name: 'C#',
+        color: '#9B4F96',
         icon: (
             <svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor">
-                <path d="M7.01 10.207h-.944l-.515 2.648h.838c.556 0 .97-.105 1.242-.314.272-.21.455-.559.55-1.049.092-.47.05-.802-.124-.995-.175-.193-.523-.29-1.047-.29zM12 5.688C5.373 5.688 0 8.514 0 12s5.373 6.313 12 6.313S24 15.486 24 12c0-3.486-5.373-6.312-12-6.312zm-3.26 7.451c-.261.25-.575.438-.917.551-.336.108-.765.164-1.285.164H5.357l-.327 1.681H3.652l1.23-6.326h2.65c.797 0 1.378.209 1.744.628.366.418.476 1.002.33 1.752a2.836 2.836 0 0 1-.305.847c-.143.255-.33.49-.561.703zm4.024.715l.543-2.799c.063-.318.039-.536-.068-.651-.107-.116-.336-.174-.687-.174H11.46l-.704 3.625H9.388l1.23-6.327h1.367l-.327 1.682h1.218c.767 0 1.295.134 1.586.401s.378.7.263 1.299l-.572 2.944h-1.389zm7.597-2.265a2.782 2.782 0 0 1-.305.847c-.143.255-.33.49-.561.703a2.44 2.44 0 0 1-.917.551-.336.108-.765.164-1.286.164h-1.18l-.327 1.682h-1.378l1.23-6.326h2.649c.797 0 1.378.209 1.744.628.366.417.477 1.001.331 1.751zM17.766 10.207h-.943l-.516 2.648h.838c.557 0 .971-.105 1.242-.314.272-.21.455-.559.551-1.049.092-.47.049-.802-.125-.995s-.524-.29-1.047-.29z"/>
+                <path d="M12 1L2 6.75v10.5L12 23l10-5.75V6.75L12 1zm-1.4 15.2c-2.5 0-4.4-1.8-4.4-4.2s1.9-4.2 4.4-4.2c1.4 0 2.6.6 3.4 1.6l-1.5 1.1c-.5-.6-1.1-.9-1.9-.9-1.4 0-2.4 1-2.4 2.4s1 2.4 2.4 2.4c.8 0 1.4-.3 1.9-.9l1.5 1.1c-.8 1-2 1.6-3.4 1.6zm7.4-3.3h-.9v.9h-1v-.9h-.9v-.9h.9v-.9h1v.9h.9v.9zm0-2.5h-.9v.9h-1v-.9h-.9v-.9h.9v-.9h1v.9h.9v.9z"/>
+            </svg>
+        )
+    },
+    {
+        name: '.NET Core / ASP.NET',
+        color: '#512BD4',
+        icon: (
+            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor">
+                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-3.2 13.5H7.2V8.5h1.8l2.5 4.3V8.5h1.6v7h-1.7l-2.6-4.5v4.5zm8.5-5.6h-2.5v1.4h2.2v1.3h-2.2v1.5h2.6v1.4h-4.2v-7h4.1v1.4z"/>
+            </svg>
+        )
+    },
+    {
+        name: 'Python',
+        color: '#3776AB',
+        icon: (
+            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor">
+                <path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.403 3.35-3.403h5.766s3.24.052 3.24-3.131V3.186S18.28 0 11.914 0zM8.708 1.85a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1zm3.378 22.15c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.403-3.35 3.403H9.451s-3.24-.052-3.24 3.131v5.342S5.72 24 12.086 24zm3.206-1.85a1.05 1.05 0 1 1 0-2.1 1.05 1.05 0 0 1 0 2.1z"/>
+            </svg>
+        )
+    },
+    {
+        name: 'FastAPI',
+        color: '#009688',
+        icon: (
+            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor">
+                <path d="M12 0C5.375 0 0 5.375 0 12c0 6.627 5.375 12 12 12 6.626 0 12-5.373 12-12 0-6.625-5.374-12-12-12zm-.624 21.62v-7.528H7.19L13.203 2.38v7.528h4.029L11.376 21.62z"/>
             </svg>
         )
     },
@@ -133,11 +192,24 @@ const backendTech = [
         )
     },
     {
-        name: 'Spring Boot',
+        name: 'Spring Boot & Security',
         color: '#6DB33F',
         icon: (
             <svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor">
                 <path d="M12 2C5.4 2 0 7.4 0 14c0 3.3 1.3 6.3 3.5 8.5.8-.8 1.5-1.8 2-3 .5-1.2.7-2.6.7-4 0-2.5-1-4.8-2.7-6.5C5.3 11 7.7 13 9.2 15.5c1.5 2.5 1.8 5.5 1 8.5 2.2-1 4-2.7 5.2-4.8 1.2-2.1 1.6-4.5 1.2-7-.4 2-.8 3.5-1.8 4.7s-2.4 2-4.2 2.3c2.4-1.2 4-3.5 4.5-6.2.5-2.7 0-5.6-1.5-8-1.2 2.2-3 4-5.2 5.2-2.2 1.2-4.8 1.6-7.3 1.2C3.3 8.3 7.3 4.3 12 2z"/>
+            </svg>
+        )
+    },
+    {
+        name: 'SignalR',
+        color: '#512BD4',
+        icon: (
+            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/>
+                <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/>
+                <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/>
+                <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>
             </svg>
         )
     }
@@ -218,6 +290,57 @@ const databaseToolsTech = [
         )
     },
     {
+        name: 'SQL Server',
+        color: '#CC2927',
+        icon: (
+            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/>
+                <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>
+            </svg>
+        )
+    },
+    {
+        name: 'PostgreSQL',
+        color: '#336791',
+        icon: (
+            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <ellipse cx="12" cy="6" rx="7" ry="3"/>
+                <path d="M5 6v12c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/>
+                <path d="M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3"/>
+            </svg>
+        )
+    },
+    {
+        name: 'Redis',
+        color: '#DC382D',
+        icon: (
+            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor">
+                <path d="M12 2L2 6.5 12 11l10-4.5L12 2zm0 11.5L2 9v3.5L12 17l10-4.5V9l-10 4.5zm0 4.5L2 13.5V17l10 4.5 10-4.5v-3.5L12 18z"/>
+            </svg>
+        )
+    },
+    {
+        name: 'Vercel',
+        color: '#ffffff',
+        icon: (
+            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor">
+                <path d="M24 22.525H0l12-21.05 12 21.05z"/>
+            </svg>
+        )
+    },
+    {
+        name: 'Swagger / OpenAPI',
+        color: '#85EA2D',
+        icon: (
+            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M9.5 8.5c-1 0-1.5.5-1.5 1.5v1c0 .5-.5 1-1 1 .5 0 1 .5 1 1v1c0 1 .5 1.5 1.5 1.5"/>
+                <path d="M14.5 8.5c1 0 1.5.5 1.5 1.5v1c0 .5.5 1 1 1-.5 0-1 .5-1 1v1c0 1-.5 1.5-1.5 1.5"/>
+            </svg>
+        )
+    },
+    {
         name: 'Postman',
         color: '#FF6C37',
         icon: (
@@ -230,28 +353,28 @@ const databaseToolsTech = [
 
 const skillCategories = [
     {
-        title: 'Full-Stack & Frameworks',
-        skills: ['MERN Stack', 'Spring Boot'],
-        techStack: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Java', 'Spring Boot'],
+        title: 'Full-Stack & Enterprise',
+        skills: ['Enterprise ERP (.NET)', 'MERN & Next.js', 'Spring Boot & FastAPI'],
+        techStack: ['C#', '.NET Core', 'React.js', 'Next.js', 'Java', 'Node.js', 'FastAPI'],
         image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'
     },
     {
-        title: 'Architecture & Design',
-        skills: ['Software Architecture', 'Design Patterns', 'C4 Models'],
-        techStack: ['Microservices', 'REST APIs', 'OOP', 'SOLID', 'UML'],
+        title: 'Architecture & Practices',
+        skills: ['Microservices & Layered', 'RBAC & JWT / OAuth', 'Agile / Scrum'],
+        techStack: ['Microservices', 'REST APIs', 'SignalR', 'RBAC', 'OpenAPI/Swagger'],
         image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'
     },
     {
-        title: 'Cloud & Infrastructure',
-        skills: ['DevOps', 'Cloud Technologies'],
-        techStack: ['AWS', 'Docker', 'Linux', 'Git', 'CI/CD'],
-        image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'
+        title: 'Databases & Caching',
+        skills: ['Relational & NoSQL', 'In-Memory Caching', 'Schema & Query Tuning'],
+        techStack: ['SQL Server', 'PostgreSQL', 'MySQL', 'MongoDB', 'Redis'],
+        image: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'
     },
     {
-        title: 'Academic Domains',
-        skills: ['Net Centric (Web & Cloud)', 'Data Science & Engineering', 'Health Informatics'],
-        techStack: ['Python', 'R', 'Hadoop', 'WSO2', 'HL7'],
-        image: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'
+        title: 'Cloud, DevOps & Domains',
+        skills: ['Cloud & Containers', 'Net-Centric & Data Science', 'Health Informatics'],
+        techStack: ['Docker', 'AWS', 'Azure App Service', 'Vercel', 'Git', 'JIRA'],
+        image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'
     }
 ];
 

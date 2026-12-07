@@ -51,6 +51,7 @@ const Navbar = () => {
                     <ul className="nav-links">
                         <li><a href="#home" onClick={() => setIsOpen(false)}>Home</a></li>
                         <li><a href="#about" onClick={() => setIsOpen(false)}>About</a></li>
+                        <li><a href="#experience" onClick={() => setIsOpen(false)}>Experience</a></li>
                         <li><a href="#skills" onClick={() => setIsOpen(false)}>Expertise</a></li>
                         <li><a href="#projects" onClick={() => setIsOpen(false)}>Projects</a></li>
                         <li><a href="#articles" onClick={() => setIsOpen(false)}>Articles</a></li>

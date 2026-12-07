@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutMe from './components/AboutMe';
+import Experience from './components/Experience';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Gallery from './components/Gallery';
@@ -81,6 +82,7 @@ function App() {
       <main style={{ paddingTop: '80px' }}>
         <Hero />
         <AboutMe />
+        <Experience />
         <Skills />
         <Projects />
         <Gallery />

@@ -8,7 +8,7 @@ import galleryImg3 from '../assets/gallery3.jpeg';
 const galleryImages = [
   {
     src: galleryImg1,
-    caption: 'Coodinater - Open Day 2025, University of Kelaniya'
+    caption: 'Event Coordinator - Open Day 2025, Faculty of Science, University of Kelaniya'
   },
   {
     src: galleryImg2,

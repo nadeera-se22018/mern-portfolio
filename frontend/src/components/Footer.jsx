@@ -36,7 +36,7 @@ const Footer = () => {
                             <PhoneIcon /> +94 74 101 3068
                         </a>
                         <span className="footer-text-link">
-                            <MapPinIcon /> Sri Lanka
+                            <MapPinIcon /> Colombo, Sri Lanka
                         </span>
                     </div>
                 </div>
@@ -45,8 +45,9 @@ const Footer = () => {
                     <div className="footer-links">
                         <a href="#home">Home</a>
                         <a href="#about">About</a>
+                        <a href="#experience">Experience</a>
+                        <a href="#skills">Expertise</a>
                         <a href="#projects">Projects</a>
-                        <a href="#expertise">Expertise</a>
                     </div>
                 </div>
                 <div className="footer-col">

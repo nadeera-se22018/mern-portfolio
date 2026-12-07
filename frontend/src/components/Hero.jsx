@@ -5,10 +5,10 @@ import heroPhoto from '../assets/MyNewProfessionalPhoto - Edited.png';
 const Hero = () => {
     // typing effect config
     const titles = useMemo(() => [
-        "MERN Stack Developer",
-        "React.js Developer",
+        "Software Engineer",
         "Full-Stack Developer",
-        "Software Engineer"
+        ".NET & Enterprise Developer",
+        "Microservices Architect"
     ], []);
 
     const [titleIndex, setTitleIndex] = useState(0);
@@ -148,7 +148,7 @@ const Hero = () => {
 
                     {/* Very Short Professional Bio Paragraph */}
                     <p className="hero-intro">
-                        A passionate Software Engineering Undergraduate and dedicated MERN Stack Developer building high-performance, robust, and visually stunning web applications.
+                        Final-year B.Sc. (Hons.) Software Engineering undergraduate at the University of Kelaniya and Software Engineer Intern at Navitsa Technologies, building enterprise ERP solutions, scalable full-stack web apps, and distributed microservices.
                     </p>
 
                     {/* Modern CTA Buttons */}

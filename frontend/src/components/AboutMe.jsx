@@ -13,12 +13,10 @@ const AboutMe = () => {
                 <div className="about-content">
                     <div className="about-card">
                         <p className="about-text">
-                            I am Kasun Nadeera, a passionate <span className="highlight-text">Software Engineering Undergraduate</span> and a dedicated <span className="highlight-text">MERN Stack Developer</span>.
-                            I thrive on solving complex problems and transforming them into beautifully intuitive, responsive, and robust web applications.
+                            I am Kasun Nadeera, a <span className="highlight-text">Software Engineer</span> and final-year <span className="highlight-text">B.Sc. (Hons.) Software Engineering</span> undergraduate at the University of Kelaniya, with hands-on industry experience building enterprise ERP solutions at <span className="highlight-text">Navitsa Technologies</span> using C#, .NET, and SQL Server.
                         </p>
                         <p className="about-text">
-                            With a strong foundation in <span className="highlight-text">scalable software architectures</span>, I specialize in building efficient backend services alongside <span className="highlight-text">premium frontend experiences</span>.
-                            My journey involves continuous learning, exploring cloud infrastructures, and driving meaningful impact through globally-standard solutions.
+                            Beyond enterprise systems, I design and deploy <span className="highlight-text">scalable full-stack web applications</span> and <span className="highlight-text">distributed microservices</span> across Java/Spring Boot, Node.js, FastAPI, React, and Next.js—combining clean architecture with responsive, high-impact user experiences.
                         </p>
                     </div>
                     <div className="about-image-wrapper">
