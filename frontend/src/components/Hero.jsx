@@ -8,18 +8,18 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative border-b border-[var(--border-hairline)] pt-28 pb-20 lg:pt-36 lg:pb-28"
+      className="relative border-b border-[var(--border-hairline)] pt-24 pb-14 sm:pt-28 sm:pb-20 lg:pt-36 lg:pb-28"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
         {/* Left: Editorial Copy (7 columns) */}
         <Reveal className="lg:col-span-7">
-          <div className="inline-flex items-center gap-2.5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5">
+          <div className="inline-flex max-w-full items-center gap-2.5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5">
             <span
-              className="h-2 w-2 rounded-full animate-pulse"
+              className="h-2 w-2 shrink-0 rounded-full animate-pulse"
               style={{ backgroundColor: 'var(--signal-emerald)' }}
               aria-hidden="true"
             />
-            <span className="font-mono-meta text-[var(--text-titanium)]">
+            <span className="font-mono-meta text-[10px] sm:text-[11px] leading-snug text-[var(--text-titanium)]">
               Software Engineer Intern @ Navitsa Technologies · Colombo, LK
             </span>
           </div>
@@ -38,10 +38,10 @@ const Hero = () => {
             C#/.NET, Java/Spring Boot, Node.js, FastAPI, React, and Next.js.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-[6px] px-5 py-2.5 text-sm font-semibold tracking-[-0.01em] transition-opacity hover:opacity-90 no-underline"
+              className="inline-flex items-center justify-center gap-2 rounded-[6px] px-5 py-2.5 text-sm font-semibold tracking-[-0.01em] transition-opacity hover:opacity-90 no-underline"
               style={{
                 backgroundColor: 'var(--btn-primary-bg)',
                 color: 'var(--btn-primary-fg)',
@@ -54,14 +54,14 @@ const Hero = () => {
             <a
               href="/Kasun_Nadeera_Software_Engineer_CV.pdf"
               download="Kasun_Nadeera_Software_Engineer_CV.pdf"
-              className="inline-flex items-center gap-2 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-medium text-[var(--text-platinum)] transition-colors hover:border-[var(--text-titanium)] hover:bg-[var(--bg-surface-elevated)] no-underline"
+              className="inline-flex items-center justify-center gap-2 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-medium text-[var(--text-platinum)] transition-colors hover:border-[var(--text-titanium)] hover:bg-[var(--bg-surface-elevated)] no-underline"
             >
               <Download size={15} strokeWidth={1.5} />
               <span>Download CV</span>
             </a>
           </div>
 
-          <div className="mt-9 flex flex-wrap items-center gap-6 border-t border-[var(--border-hairline)] pt-6">
+          <div className="mt-8 sm:mt-9 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-[var(--border-hairline)] pt-5 sm:pt-6">
             <a
               href="https://github.com/nadeera-se22018"
               target="_blank"
@@ -101,8 +101,8 @@ const Hero = () => {
 
         {/* Right: Editorial Framed Portrait Card (5 columns) */}
         <Reveal delay={0.08} className="lg:col-span-5">
-          <SpotlightCard className="mx-auto max-w-md rounded-[12px]">
-            <div className="arch-grid-bg relative flex flex-col justify-end pt-6 px-6 overflow-hidden">
+          <SpotlightCard className="mx-auto max-w-[300px] sm:max-w-md rounded-[12px]">
+            <div className="arch-grid-bg relative flex flex-col justify-end pt-5 px-5 sm:pt-6 sm:px-6 overflow-hidden">
               <div className="relative mx-auto w-full max-w-[320px] aspect-[4/4.6] flex items-end justify-center">
                 <img
                   src={heroPhoto}

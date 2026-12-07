@@ -73,9 +73,9 @@ const Experience = () => {
   return (
     <section
       id="experience"
-      className="relative border-b border-[var(--border-hairline)] py-20 lg:py-24"
+      className="relative border-b border-[var(--border-hairline)] py-14 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <span className="font-mono-meta">// 02 — EXPERIENCE &amp; CREDENTIALS</span>
           <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-[var(--text-platinum)] sm:text-3xl">
@@ -211,10 +211,10 @@ const Experience = () => {
                     href={cert.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-4 py-3.5 transition-colors hover:bg-[var(--bg-surface-elevated)] px-2 -mx-2 rounded-[6px] no-underline"
+                    className="group flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 py-3.5 transition-colors hover:bg-[var(--bg-surface-elevated)] px-2 mx-0 sm:-mx-2 rounded-[6px] no-underline"
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="text-[14px] font-medium text-[var(--text-platinum)] truncate">
+                      <span className="text-[14px] font-medium text-[var(--text-platinum)]">
                         {cert.title}
                       </span>
                       <ArrowUpRight

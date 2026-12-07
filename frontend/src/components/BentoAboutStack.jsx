@@ -69,10 +69,10 @@ const BentoAboutStack = () => {
   return (
     <section
       id="about"
-      className="relative border-b border-[var(--border-hairline)] py-20 lg:py-24"
+      className="relative border-b border-[var(--border-hairline)] py-14 sm:py-20 lg:py-24"
     >
       <div id="skills" className="sr-only" aria-hidden="true" />
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <span className="font-mono-meta">// 01 — ARCHITECTURE &amp; STACK</span>
           <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-[var(--text-platinum)] sm:text-3xl">
@@ -111,10 +111,10 @@ const BentoAboutStack = () => {
                 {keyFacts.map((row) => (
                   <div
                     key={row.label}
-                    className="flex items-baseline justify-between gap-4 py-2.5 first:pt-0 last:pb-0"
+                    className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 py-2.5 first:pt-0 last:pb-0"
                   >
                     <dt className="font-mono-meta shrink-0">{row.label}</dt>
-                    <dd className="text-right text-[13.5px] font-medium text-[var(--text-platinum)]">
+                    <dd className="sm:text-right text-[13.5px] font-medium text-[var(--text-platinum)]">
                       {row.value}
                     </dd>
                   </div>
@@ -130,10 +130,12 @@ const BentoAboutStack = () => {
                 <span className="font-mono-meta">// TECHNICAL STACK MATRIX</span>
               </div>
               <div className="grid grid-cols-1 divide-y divide-[var(--border-hairline)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-                {techMatrix.map((group) => (
+                {techMatrix.map((group, idx) => (
                   <div
                     key={group.category}
-                    className="p-6 sm:p-7 border-[var(--border-hairline)] sm:odd:border-r lg:odd:border-r-0"
+                    className={`p-5 sm:p-7 border-[var(--border-hairline)] sm:odd:border-r lg:odd:border-r-0 ${
+                      idx < 2 ? 'sm:border-b lg:border-b-0' : ''
+                    }`}
                   >
                     <h3 className="font-mono-meta text-[var(--text-titanium)]">
                       {group.category}

@@ -59,9 +59,9 @@ const ContactForm = () => {
   };
 
   return (
-    <section id="contact-section" className="relative py-20 lg:py-24">
+    <section id="contact-section" className="relative py-14 sm:py-20 lg:py-24">
       <div id="contact" className="sr-only" aria-hidden="true" />
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <span className="font-mono-meta">// 06 — CONTACT</span>
           <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-[var(--text-platinum)] sm:text-3xl">

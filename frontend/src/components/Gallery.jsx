@@ -25,9 +25,9 @@ const Gallery = () => {
   return (
     <section
       id="gallery"
-      className="relative border-b border-[var(--border-hairline)] py-20 lg:py-24"
+      className="relative border-b border-[var(--border-hairline)] py-14 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <span className="font-mono-meta">// 05 — LEADERSHIP &amp; COMMUNITY</span>
           <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-[var(--text-platinum)] sm:text-3xl">

@@ -21,8 +21,8 @@ const Footer = () => {
   }, []);
 
   return (
-    <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-8">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 sm:flex-row">
+    <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-7 sm:py-8">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 text-center sm:flex-row sm:text-left">
         <div className="text-[13px] text-[var(--text-muted)]">
           &copy; {new Date().getFullYear()} Kasun Nadeera
         </div>

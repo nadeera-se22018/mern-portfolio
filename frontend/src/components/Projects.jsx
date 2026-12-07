@@ -187,9 +187,9 @@ const Projects = () => {
   return (
     <section
       id="projects"
-      className="relative border-b border-[var(--border-hairline)] py-20 lg:py-24"
+      className="relative border-b border-[var(--border-hairline)] py-14 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
@@ -268,7 +268,7 @@ const Projects = () => {
                             Inspect
                           </span>
                         </div>
-                        <div className="relative flex h-[220px] sm:h-[270px] items-center justify-center overflow-hidden p-3">
+                        <div className="relative flex h-[190px] sm:h-[260px] items-center justify-center overflow-hidden p-2.5 sm:p-3">
                           <img
                             src={project.image}
                             alt={project.title}
@@ -279,7 +279,7 @@ const Projects = () => {
                     </div>
 
                     {/* Content Side (5 cols) */}
-                    <div className="lg:col-span-5 flex flex-col justify-between p-6 sm:p-7">
+                    <div className="lg:col-span-5 flex flex-col justify-between p-5 sm:p-7">
                       <div>
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-mono-meta text-[var(--text-titanium)]">

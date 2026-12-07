@@ -24,9 +24,9 @@ const Articles = () => {
   return (
     <section
       id="articles"
-      className="relative border-b border-[var(--border-hairline)] py-20 lg:py-24"
+      className="relative border-b border-[var(--border-hairline)] py-14 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <span className="font-mono-meta">// 04 — TECHNICAL WRITING</span>
           <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-[var(--text-platinum)] sm:text-3xl">
@@ -42,7 +42,7 @@ const Articles = () => {
                 href={article.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group grid grid-cols-1 gap-4 py-7 px-3 -mx-3 rounded-[8px] transition-colors hover:bg-[var(--bg-surface)] md:grid-cols-12 md:items-center md:gap-6 no-underline"
+                className="group grid grid-cols-1 gap-3 sm:gap-4 py-6 sm:py-7 px-3 mx-0 sm:-mx-3 rounded-[8px] transition-colors hover:bg-[var(--bg-surface)] md:grid-cols-12 md:items-center md:gap-6 no-underline"
               >
                 <div className="md:col-span-3 flex items-center gap-3">
                   <span className="font-mono-meta text-[var(--text-titanium)]">
